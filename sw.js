@@ -2,7 +2,7 @@
    SERVICE WORKER — SOGATIRA MATEMÁTICA PROFESIONES DE HUELVA PWA
    Offline-ready app shell + fast icon cache + live Firebase passthrough
    ========================================================================= */
-const CACHE_NAME = 'sogatira-profesiones-pwa-v3';
+const CACHE_NAME = 'sogatira-profesiones-pwa-v4';
 const APP_SHELL = [
   './',
   './index.html',
