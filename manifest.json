@@ -10,8 +10,8 @@
   "display": "standalone",
   "display_override": ["fullscreen", "standalone", "minimal-ui"],
   "orientation": "any",
-  "theme_color": "#0d3b66",
-  "background_color": "#0d3b66",
+  "theme_color": "#1c0e33",
+  "background_color": "#1c0e33",
   "categories": ["education", "games", "kids"],
   "prefer_related_applications": false,
   "icons": [
