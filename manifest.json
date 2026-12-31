@@ -1,15 +1,19 @@
 {
+  "id": "./",
   "name": "Sogatira Matemática — Profesiones de Huelva",
   "short_name": "Profesiones Huelva",
   "description": "Juego educativo interactivo 3D de cálculo y resolución de problemas ambientado en las profesiones de Huelva (CEIP Muelle del Tinto · @profeperdIA).",
-  "start_url": "./index.html",
+  "lang": "es-ES",
+  "dir": "ltr",
+  "start_url": "./index.html?source=pwa",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["fullscreen", "standalone", "minimal-ui"],
   "orientation": "any",
-  "background_color": "#0d3b66",
   "theme_color": "#0d3b66",
-  "lang": "es-ES",
-  "categories": ["education", "games"],
+  "background_color": "#0d3b66",
+  "categories": ["education", "games", "kids"],
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "./icons/icon-192.png",
@@ -34,6 +38,22 @@
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Jugar ahora",
+      "short_name": "Jugar",
+      "description": "Abrir Sogatira Matemática Profesiones de Huelva",
+      "url": "./index.html",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Sala Online del Colegio",
+      "short_name": "Online",
+      "description": "Entrar en la Sala Online para retar a un compañero",
+      "url": "./index.html?sala=LOBBY",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }
