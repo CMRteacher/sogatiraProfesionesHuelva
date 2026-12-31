@@ -1153,13 +1153,13 @@ footer {
 
 #visit-counter {
   position: fixed;
-  bottom: 8px;
-  left: 10px;
-  font-size: 10px;
-  color: #94a3b8;
-  background: rgba(9, 24, 38, 0.85);
+  bottom: 14px;
+  left: 84px;
+  font-size: 11px;
+  color: #cbd5e1;
+  background: rgba(9, 24, 38, 0.9);
   border: 1px solid #33526e;
-  padding: 3px 9px;
+  padding: 4px 11px;
   border-radius: 999px;
   z-index: 90;
   display: flex;
@@ -1683,15 +1683,24 @@ body.is-fullscreen-fit #visit-counter {
   display: none !important;
 }
 
-/* On Menu in Fullscreen: clean full-width layout without overlap */
+/* On Menu & Results in Fullscreen: clean full-width layout without overlap */
 body.is-fullscreen-fit:not(.in-game) #app-shell {
   min-height: 100dvh;
-  padding: 8px 14px;
+  padding: 8px 14px 56px;
   gap: 8px;
+  overflow-y: auto;
 }
 body.is-fullscreen-fit:not(.in-game) header {
   max-width: 100%;
   padding: 6px 14px;
+}
+body.is-fullscreen-fit .stats-card {
+  padding: 16px 20px;
+}
+body.is-fullscreen-fit .stats-table th,
+body.is-fullscreen-fit .stats-table td {
+  padding: 7px 8px;
+  font-size: 14px;
 }
 
 /* DURING GAMEPLAY IN FULLSCREEN:
@@ -11104,7 +11113,7 @@ const ProfeAgent3D = (() => {
   let speaking = false;
   let blinkVal = 0;
   let nextBlink = 2.6;
-  let currentMsg = '¡Hola exploradores! Soy La Profe PerdIA. ¡Listos para la aventura en Doñana!';
+  let currentMsg = '¡Hola exploradores! Soy La Profe PerdIA. ¡Listos para la aventura de las Profesiones de Huelva!';
 
   function drawShadedEllipse(cx, cy, rx, ry, light, mid, dark, rot = 0) {
     ctx.save();
@@ -12799,7 +12808,7 @@ const OnlineArena = (() => {
             <div class="section-title"><span class="step-pill">1</span> Crear Sala y Esperar Rival</div>
             <div class="team-input-wrap" style="margin-bottom:10px;">
               <span class="team-input-label" style="color:#4ade80;">🟢 Tu Nombre o Equipo</span>
-              <input type="text" id="online-player-name" class="input-box" value="${escapeHtml(p1Name)}" placeholder="Ej: Equipo Lince 3ºA">
+              <input type="text" id="online-player-name" class="input-box" value="${escapeHtml(p1Name)}" placeholder="Ej: Equipo Puerto 3ºA">
             </div>
 
             <div class="online-form-row">
@@ -12948,7 +12957,7 @@ const OnlineArena = (() => {
     AdventureAudio.playTone(580, 0.08, 'triangle');
     syncCreateCfg();
 
-    const myName = (document.getElementById('online-player-name')?.value || p1Name || 'Equipo Lince').trim() || 'Equipo Lince';
+    const myName = (document.getElementById('online-player-name')?.value || p1Name || 'Equipo Puerto').trim() || 'Equipo Puerto';
     p1Name = myName;
     const code = genRoomCode();
 
@@ -13532,6 +13541,24 @@ const OnlineArena = (() => {
       if (!alreadyCounted) {
         try { sessionStorage.setItem(SESS_KEY, '1'); } catch (e) {}
         ref.transaction(cur => (typeof cur === 'number' ? cur : 0) + 1);
+
+        // Sincronizar también con el contador global real de profeperdia.es entren desde donde entren
+        try {
+          const FB_GLOBAL = 'https://ajedrez-muelledeltinto-default-rtdb.europe-west1.firebasedatabase.app/profeperdia_stats';
+          const putInc = (node) => fetch(`${FB_GLOBAL}/${node}.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ '.sv': { increment: 1 } }),
+            keepalive: true
+          }).catch(() => {});
+          putInc('sogatira_profesiones_visitas');
+          // Si entran desde fuera del hub de profeperdia.es (enlace directo, QR, Classroom, WhatsApp, PWA, github.io), sumar también al total global
+          const refUrl = (document.referrer || '').toLowerCase();
+          const fromHub = /^https?:\/\/(www\.)?profeperdia\.es\/?($|\?|#)/.test(refUrl) || /^https?:\/\/cmrteacher\.github\.io\/?($|\?|#)/.test(refUrl);
+          if (!fromHub) {
+            putInc('total_visitas');
+          }
+        } catch (e) {}
       }
     } catch (e) {}
   }
@@ -13780,7 +13807,7 @@ function showMenu() {
                 <span>${mode==='coop' ? 'Grupo / Clase' : (mode==='2p' ? '🟢 Jugador 1 (Izq.)' : 'Nombre, Iniciales o Equipo')}</span>
                 ${mode==='2p' ? `<small class="slot-pill ${activeDuelSlot===1?'active-1':''}">${activeDuelSlot===1?'Eligiendo':'Clic'}</small>` : ''}
               </span>
-              <input type="text" id="name1" class="input-box" value="${escapeHtml(p1Name)}" placeholder="Ej: A.G., Lucía o Equipo Lince" onfocus="activeDuelSlot=1;syncDuelSlotUI();" oninput="p1Name=this.value;">
+              <input type="text" id="name1" class="input-box" value="${escapeHtml(p1Name)}" placeholder="Ej: A.G., Lucía o Equipo Puerto" onfocus="activeDuelSlot=1;syncDuelSlotUI();" oninput="p1Name=this.value;">
             </div>
             ${mode === '2p' ? `
               <div class="team-input-wrap ${activeDuelSlot===2 ? 'duel-slot-active-2' : ''}" onclick="setDuelSlot(2);">
@@ -14010,7 +14037,7 @@ function startGame() {
     ProfeNarrator.stop();
   }
 
-  p1Name = document.getElementById('name1')?.value.trim() || (mode === 'coop' ? 'Toda la Clase' : 'Equipo Lince');
+  p1Name = document.getElementById('name1')?.value.trim() || (mode === 'coop' ? 'Toda la Clase' : 'Equipo Puerto');
   p2Name = document.getElementById('name2')?.value.trim() || (mode === '1p' ? 'Equipo Rival' : 'Equipo Flamenco');
   document.getElementById('btn-menu').style.display = 'inline-flex';
 
@@ -14695,7 +14722,7 @@ function finishGame(reason) {
       winnerText = `🏆 ¡Victoria para ${p2Name}!`;
     } else {
       outcome = 'draw';
-      winnerText = '🤝 ¡Empate técnico en las Marismas!';
+      winnerText = '🤝 ¡Empate técnico en Huelva!';
     }
   }
 
@@ -14965,7 +14992,7 @@ function rankForPct(pct) {
 function openDiplomaModal(teamName = '', pct = 92, gradeCode = grade) {
   AdventureAudio.init();
   const today = 'Huelva, ' + new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
-  const nameVal = teamName || p1Name || 'Equipo Lince';
+  const nameVal = teamName || p1Name || 'Equipo Puerto';
   const pctNum = (pct !== undefined && pct !== null && pct !== '') ? Number(pct) : 92;
 
   document.getElementById('dip-in-name').value = nameVal;
@@ -14982,7 +15009,7 @@ function openDiplomaModal(teamName = '', pct = 92, gradeCode = grade) {
 
 function getDiplomaConfig() {
   return {
-    name: document.getElementById('dip-in-name').value.trim() || 'Equipo Lince',
+    name: document.getElementById('dip-in-name').value.trim() || 'Equipo Puerto',
     pct: document.getElementById('dip-in-pct').value.trim() || '100% de precisión',
     grade: document.getElementById('dip-in-grade').value.trim() || GRADE_LABELS[grade],
     rank: document.getElementById('dip-in-rank').value.trim() || 'Guardián de Doñana',
