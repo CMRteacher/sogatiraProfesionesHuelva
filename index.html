@@ -2830,10 +2830,10 @@ body.is-fullscreen-fit.in-game #fab-profe-icon {
   padding: 15px 32px !important;
   font-size: clamp(20px, 2.4vw, 26px) !important;
   letter-spacing: 1px;
-  background: linear-gradient(180deg, #10b981 0%, #059669 55%, #047857 100%) !important;
-  border: 2.5px solid #a7f3d0 !important;
-  border-bottom: 6px solid #064e3b !important;
-  box-shadow: 0 10px 30px rgba(16, 185, 129, 0.45), 0 0 24px rgba(52, 211, 153, 0.35) !important;
+  background: linear-gradient(180deg, #ff7849 0%, #f43f5e 55%, #be123c 100%) !important;
+  border: 2.5px solid #fde047 !important;
+  border-bottom: 6px solid #881337 !important;
+  box-shadow: 0 10px 30px rgba(244, 63, 94, 0.50), 0 0 24px rgba(255, 120, 73, 0.42) !important;
 }
 
 .btn-play-hero:hover {
@@ -13188,12 +13188,12 @@ const OnlineArena = (() => {
         </div>
 
         <div class="arena-footer-bar">
-          <span style="font-size:12px;font-weight:900;color:#4ade80;">🐆 Lince &amp; Flamenco</span>
+          <span style="font-size:12px;font-weight:900;color:#38bdf8;">⚓ Puerto &amp; Campo</span>
           <div class="rope-progress-track">
             <div class="rope-progress-center"></div>
-            <div class="rope-progress-fill" id="rope-fill" style="left:50%;width:0%;background:#4ade80;"></div>
+            <div class="rope-progress-fill" id="rope-fill" style="left:50%;width:0%;background:#38bdf8;"></div>
           </div>
-          <span style="font-size:12px;font-weight:900;color:#fb7185;">Jabalí &amp; Camaleón 🐗</span>
+          <span style="font-size:12px;font-weight:900;color:#fb923c;">Bomberos &amp; Sanidad 🚒</span>
         </div>
         <div id="rope-score-status" style="margin-top:6px;">⚔️ ¡Duelo Online en directo! Primer equipo con +${WIN_PULLS} tirones gana</div>
       </div>
@@ -14101,7 +14101,7 @@ function formatTime(secs) {
 function renderArena() {
   const c = document.getElementById('game-container');
   const leftTitle = mode === 'coop' ? '🤝 ' + p1Name : '🟢 ' + p1Name;
-  const rightTitle = mode === 'coop' ? '🌊 Reto de la Ría' : (mode === '1p' ? '🐗 Equipo Rival' : '🔴 ' + p2Name);
+  const rightTitle = mode === 'coop' ? '🌊 Reto de la Ría' : (mode === '1p' ? '🚒 Equipo Sierra' : '🟠 ' + p2Name);
 
   const levelBadge = grade === 'neae' ? `🧩 ${NEAE_PROFILES[neaeProfile]?.short || 'NEAE'}` : GRADE_LABELS[grade];
   const classBadge = (typeof EvaluationEngine !== 'undefined') ? `🏫 ${EvaluationEngine.getActiveClass()}` : '';
