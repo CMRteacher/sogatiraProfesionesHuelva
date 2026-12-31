@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Sogatira Oficiosmática - Profesiones de Huelva | CEIP Muelle del Tinto</title>
+  <title>Sogatira Matemática - Profesiones de Huelva | CEIP Muelle del Tinto</title>
   <meta name="description" content="Juego educativo gamificado de cálculo mental, resolución de problemas, atención DUA-NEAE y cuaderno LOMLOE. CEIP Muelle del Tinto (Huelva) • @profeperdIA.">
   <!-- PWA & Fullscreen App Metadata (iPad, iPhone, Android, Chromebook & Desktop) -->
   <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" content="#061420">
+  <meta name="theme-color" content="#1c0e33">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -21,23 +21,23 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <style>
 :root {
-  --bg-deep: #061420;
-  --bg-mid: #0c2436;
-  --bg-card: rgba(11, 29, 44, 0.90);
-  --bg-card-solid: #0d2234;
-  --gold: #f59e0b;
-  --gold-bright: #fcd34d;
-  --gold-dark: #b45309;
-  --amber-glow: rgba(245, 158, 11, 0.35);
-  --emerald: #10b981;
-  --emerald-bright: #34d399;
+  --bg-deep: #1c0e33;
+  --bg-mid: #2e1552;
+  --bg-card: rgba(42, 19, 74, 0.92);
+  --bg-card-solid: #2b144c;
+  --gold: #fb923c;
+  --gold-bright: #fde047;
+  --gold-dark: #c2410c;
+  --amber-glow: rgba(251, 146, 60, 0.42);
+  --emerald: #ec4899;
+  --emerald-bright: #f472b6;
   --cyan: #38bdf8;
-  --coral: #f43f5e;
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --border-gold: rgba(245, 158, 11, 0.55);
-  --border-cyan: rgba(56, 189, 248, 0.45);
-  --shadow-3d: 0 6px 0 rgba(0, 0, 0, 0.42), 0 12px 28px rgba(0, 0, 0, 0.5);
+  --coral: #ff5a5f;
+  --text-main: #fff7ed;
+  --text-muted: #d8b4fe;
+  --border-gold: rgba(251, 146, 60, 0.62);
+  --border-cyan: rgba(244, 114, 182, 0.48);
+  --shadow-3d: 0 6px 0 rgba(18, 5, 36, 0.52), 0 12px 28px rgba(15, 4, 30, 0.58);
 }
 
 * {
@@ -56,9 +56,9 @@ input, select, textarea {
 
 body {
   background:
-    radial-gradient(ellipse at 20% 0%, rgba(16, 185, 129, 0.16) 0%, transparent 50%),
-    radial-gradient(ellipse at 85% 10%, rgba(245, 158, 11, 0.18) 0%, transparent 52%),
-    radial-gradient(circle at 50% 60%, #102a3f 0%, #071724 62%, #030b13 100%);
+    radial-gradient(ellipse at 18% 0%, rgba(255, 107, 74, 0.24) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 12%, rgba(236, 72, 153, 0.22) 0%, transparent 52%),
+    radial-gradient(circle at 50% 62%, #34165c 0%, #200d3b 58%, #110622 100%);
   background-attachment: fixed;
   color: var(--text-main);
   min-height: 100vh;
@@ -66,16 +66,16 @@ body {
   position: relative;
 }
 
-/* Subtle explorer topographic map contour overlay */
+/* Subtle Huelva sunlit geometric pattern overlay */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
   pointer-events: none;
-  opacity: 0.06;
+  opacity: 0.07;
   background-image:
-    repeating-radial-gradient(circle at 20% 30%, transparent 0, transparent 28px, #fcd34d 29px, transparent 30px),
-    repeating-radial-gradient(circle at 80% 75%, transparent 0, transparent 34px, #38bdf8 35px, transparent 36px);
+    repeating-radial-gradient(circle at 20% 30%, transparent 0, transparent 28px, #fb923c 29px, transparent 30px),
+    repeating-radial-gradient(circle at 80% 75%, transparent 0, transparent 34px, #f472b6 35px, transparent 36px);
   z-index: 0;
 }
 
@@ -99,10 +99,10 @@ header {
   justify-content: space-between;
   align-items: center;
   padding: 10px 18px;
-  background: linear-gradient(135deg, rgba(13, 34, 52, 0.94), rgba(8, 22, 36, 0.96));
+  background: linear-gradient(135deg, rgba(46, 20, 82, 0.95), rgba(26, 11, 48, 0.97));
   border: 2px solid var(--border-gold);
   border-radius: 20px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(252, 211, 77, 0.25);
+  box-shadow: 0 8px 30px rgba(15, 4, 30, 0.6), inset 0 1px 0 rgba(253, 224, 71, 0.30);
   gap: 12px;
   flex-wrap: wrap;
 }
@@ -158,10 +158,10 @@ header {
 }
 
 .btn-top {
-  background: linear-gradient(180deg, #1e3a52 0%, #122638 100%);
-  color: #f1f5f9;
-  border: 1.8px solid #3b607e;
-  border-bottom: 3.5px solid #0a1824;
+  background: linear-gradient(180deg, #4c2380 0%, #2f1454 100%);
+  color: #fff7ed;
+  border: 1.8px solid #8b5cf6;
+  border-bottom: 3.5px solid #1a0933;
   padding: 6px 10px;
   border-radius: 11px;
   font-size: 12.5px;
@@ -242,14 +242,14 @@ header {
 
 /* MENU CARD */
 .menu-card {
-  background: linear-gradient(160deg, rgba(13, 34, 52, 0.94) 0%, rgba(8, 22, 35, 0.96) 100%);
+  background: linear-gradient(160deg, rgba(48, 21, 86, 0.95) 0%, rgba(25, 11, 48, 0.97) 100%);
   border: 2.5px solid var(--border-gold);
   border-radius: 28px;
   padding: 22px 28px 26px;
   width: 100%;
   max-width: 1320px;
   text-align: center;
-  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(252, 211, 77, 0.25);
+  box-shadow: 0 20px 55px rgba(15, 4, 30, 0.72), inset 0 1px 0 rgba(253, 224, 71, 0.30);
   position: relative;
   overflow: hidden;
 }
@@ -266,13 +266,13 @@ header {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: linear-gradient(90deg, rgba(245, 158, 11, 0.2), rgba(16, 185, 129, 0.22), rgba(245, 158, 11, 0.2));
-  border: 1.5px solid rgba(252, 211, 77, 0.5);
+  background: linear-gradient(90deg, rgba(255, 107, 74, 0.24), rgba(236, 72, 153, 0.24), rgba(251, 191, 36, 0.24));
+  border: 1.5px solid rgba(251, 146, 60, 0.65);
   padding: 4px 16px;
   border-radius: 999px;
   font-size: 12px;
   font-weight: 900;
-  color: var(--gold-bright);
+  color: #fde047;
   letter-spacing: 1.2px;
   text-transform: uppercase;
   margin-bottom: 8px;
@@ -281,10 +281,10 @@ header {
 h1.game-title {
   font-size: clamp(26px, 3.6vw, 42px);
   font-weight: 900;
-  background: linear-gradient(180deg, #fef08a 0%, #f59e0b 65%, #d97706 100%);
+  background: linear-gradient(180deg, #fff7ed 0%, #fde047 45%, #fb7185 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.65));
+  filter: drop-shadow(0 4px 12px rgba(244, 63, 94, 0.45));
   letter-spacing: 0.5px;
   margin-bottom: 4px;
 }
@@ -314,8 +314,8 @@ h1.game-title {
 }
 
 .menu-panel {
-  background: rgba(7, 20, 32, 0.65);
-  border: 1.5px solid rgba(56, 189, 248, 0.25);
+  background: rgba(28, 12, 52, 0.72);
+  border: 1.5px solid rgba(244, 114, 182, 0.30);
   border-radius: 20px;
   padding: 14px 16px;
 }
@@ -376,10 +376,10 @@ h1.game-title {
 }
 
 .choice-btn {
-  background: linear-gradient(180deg, #1b344a 0%, #112333 100%);
-  border: 2px solid #2e4f6b;
-  border-bottom: 4px solid #091521;
-  color: #e2e8f0;
+  background: linear-gradient(180deg, #3e1e6b 0%, #271147 100%);
+  border: 2px solid #6d3fa8;
+  border-bottom: 4px solid #160829;
+  color: #f5f3ff;
   padding: 11px 8px;
   border-radius: 14px;
   font-size: 14px;
@@ -391,7 +391,7 @@ h1.game-title {
 }
 
 .choice-btn:hover {
-  border-color: #7dd3fc;
+  border-color: #fde047;
   transform: translateY(-1px);
 }
 
@@ -401,19 +401,19 @@ h1.game-title {
 }
 
 .choice-btn.selected {
-  background: linear-gradient(180deg, #0ea5e9 0%, #0369a1 100%);
-  border-color: #bae6fd;
-  border-bottom-color: #082f49;
+  background: linear-gradient(180deg, #ec4899 0%, #be185d 100%);
+  border-color: #fbcfe8;
+  border-bottom-color: #500724;
   color: #ffffff;
-  box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+  box-shadow: 0 0 18px rgba(236, 72, 153, 0.5);
 }
 
 .choice-btn.selected-gold {
-  background: linear-gradient(180deg, #f59e0b 0%, #b45309 100%);
-  border-color: #fef08a;
-  border-bottom-color: #451a03;
+  background: linear-gradient(180deg, #f97316 0%, #c2410c 100%);
+  border-color: #fed7aa;
+  border-bottom-color: #431407;
   color: #ffffff;
-  box-shadow: 0 0 18px rgba(245, 158, 11, 0.45);
+  box-shadow: 0 0 18px rgba(249, 115, 22, 0.5);
 }
 
 .name-inputs {
@@ -437,8 +437,8 @@ h1.game-title {
 }
 
 .input-box {
-  background: #071521;
-  border: 2px solid #355978;
+  background: #1a0b30;
+  border: 2px solid #7c3aed;
   color: #fff;
   padding: 10px 14px;
   border-radius: 12px;
@@ -485,8 +485,8 @@ h1.game-title {
   width: 100%;
   border-radius: 16px;
   overflow: hidden;
-  border: 2px solid rgba(245, 158, 11, 0.45);
-  background: #071522;
+  border: 2px solid rgba(251, 146, 60, 0.55);
+  background: #1b0d33;
   margin-bottom: 10px;
   display: flex;
   flex-direction: column;
@@ -499,8 +499,8 @@ h1.game-title {
 }
 
 .menu-preview-badge {
-  background: rgba(6, 20, 32, 0.94);
-  border-top: 1px solid rgba(252, 211, 77, 0.35);
+  background: rgba(28, 12, 52, 0.95);
+  border-top: 1px solid rgba(251, 146, 60, 0.45);
   padding: 4px 10px;
   font-size: 11px;
   font-weight: 800;
@@ -526,9 +526,9 @@ h1.game-title {
 }
 
 .btn-start {
-  background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
-  border: 2px solid #86efac;
-  border-bottom: 6px solid #052e16;
+  background: linear-gradient(180deg, #ff7849 0%, #e11d48 100%);
+  border: 2px solid #fde047;
+  border-bottom: 6px solid #881337;
   color: #fff;
   padding: 16px 32px;
   border-radius: 20px;
@@ -538,7 +538,7 @@ h1.game-title {
   cursor: pointer;
   width: 100%;
   margin-top: 14px;
-  box-shadow: 0 10px 30px rgba(16, 185, 129, 0.45);
+  box-shadow: 0 10px 30px rgba(244, 63, 94, 0.52);
   touch-action: manipulation;
   transition: transform 0.12s, box-shadow 0.15s;
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
@@ -546,7 +546,7 @@ h1.game-title {
 
 .btn-start:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 36px rgba(16, 185, 129, 0.6);
+  box-shadow: 0 14px 36px rgba(255, 120, 73, 0.68);
 }
 
 .btn-start:active {
@@ -566,7 +566,7 @@ h1.game-title {
 }
 
 .timer-bar {
-  background: linear-gradient(180deg, #102436, #07131e);
+  background: linear-gradient(180deg, #3b1969, #1f0c3a);
   border: 2.5px solid var(--gold);
   border-radius: 999px;
   padding: 5px 18px;
@@ -592,9 +592,9 @@ h1.game-title {
 }
 
 .hud-pill {
-  background: rgba(15, 34, 52, 0.9);
-  border: 1.5px solid rgba(56, 189, 248, 0.4);
-  color: #e0f2fe;
+  background: rgba(46, 20, 82, 0.92);
+  border: 1.5px solid rgba(244, 114, 182, 0.45);
+  color: #fce7f3;
   padding: 5px 12px;
   border-radius: 999px;
   font-size: 12px;
@@ -602,7 +602,7 @@ h1.game-title {
 }
 
 .btn-pause-timer {
-  background: linear-gradient(180deg, #1e3a52, #122638);
+  background: linear-gradient(180deg, #4c2380, #2b134d);
   color: #fef08a;
   border: 2px solid var(--gold);
   padding: 6px 13px;
@@ -632,13 +632,13 @@ h1.game-title {
 /* 3D ARENA CONTAINER */
 .arena-container {
   width: 100%;
-  background: linear-gradient(180deg, rgba(13, 34, 52, 0.95) 0%, rgba(7, 19, 30, 0.96) 100%);
+  background: linear-gradient(180deg, rgba(46, 20, 82, 0.96) 0%, rgba(24, 10, 44, 0.97) 100%);
   border: 2.5px solid var(--border-gold);
   border-radius: 22px;
   padding: 10px 14px 12px;
   margin-bottom: 12px;
   position: relative;
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 12px 35px rgba(15, 4, 30, 0.6);
   overflow: hidden;
 }
 
@@ -653,16 +653,16 @@ h1.game-title {
 }
 
 .team-left {
-  color: #4ade80;
-  text-shadow: 0 2px 8px rgba(34, 197, 94, 0.45);
+  color: #38bdf8;
+  text-shadow: 0 2px 8px rgba(56, 189, 248, 0.5);
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
 .team-right {
-  color: #fb7185;
-  text-shadow: 0 2px 8px rgba(244, 63, 94, 0.45);
+  color: #fb923c;
+  text-shadow: 0 2px 8px rgba(251, 146, 60, 0.5);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -788,23 +788,23 @@ h1.game-title {
 }
 
 .player-card {
-  background: linear-gradient(160deg, rgba(13, 34, 52, 0.95) 0%, rgba(8, 21, 34, 0.96) 100%);
-  border: 3px solid #33526e;
+  background: linear-gradient(160deg, rgba(46, 20, 82, 0.95) 0%, rgba(24, 10, 44, 0.97) 100%);
+  border: 3px solid #6d3fa8;
   border-radius: 22px;
   padding: 16px 18px;
   text-align: center;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 12px 30px rgba(15, 4, 30, 0.55);
   position: relative;
 }
 
 .player-card.p1 {
-  border-color: #22c55e;
-  box-shadow: 0 10px 30px rgba(34, 197, 94, 0.16);
+  border-color: #38bdf8;
+  box-shadow: 0 10px 30px rgba(56, 189, 248, 0.22);
 }
 
 .player-card.p2 {
-  border-color: #f43f5e;
-  box-shadow: 0 10px 30px rgba(244, 63, 94, 0.16);
+  border-color: #fb923c;
+  box-shadow: 0 10px 30px rgba(251, 146, 60, 0.22);
 }
 
 .q-meta-bar {
@@ -832,8 +832,8 @@ h1.game-title {
   justify-content: center;
   align-items: center;
   margin-bottom: 12px;
-  background: rgba(6, 18, 29, 0.65);
-  border: 1.5px solid rgba(56, 189, 248, 0.22);
+  background: rgba(24, 10, 46, 0.72);
+  border: 1.5px solid rgba(251, 146, 60, 0.32);
   border-radius: 16px;
   padding: 12px 14px;
 }
@@ -872,10 +872,10 @@ h1.game-title {
 }
 
 .ans-btn {
-  background: linear-gradient(180deg, #1f3c56 0%, #122536 100%);
-  border: 2.5px solid #3c6282;
-  border-bottom: 5px solid #091622;
-  color: #f8fafc;
+  background: linear-gradient(180deg, #432075 0%, #271047 100%);
+  border: 2.5px solid #7c4dff;
+  border-bottom: 5px solid #150729;
+  color: #fff7ed;
   padding: 14px 10px;
   border-radius: 16px;
   font-size: clamp(19px, 2vw, 24px);
@@ -972,7 +972,7 @@ h1.game-title {
 
 /* STATS / VICTORY CARD */
 .stats-card {
-  background: linear-gradient(160deg, rgba(13, 34, 52, 0.96), rgba(7, 19, 30, 0.98));
+  background: linear-gradient(160deg, rgba(46, 20, 82, 0.97), rgba(24, 10, 44, 0.98));
   border: 3px solid var(--gold);
   border-radius: 26px;
   padding: 24px 28px;
@@ -998,7 +998,7 @@ h1.game-title {
 }
 
 .stats-table th {
-  background: #132d45;
+  background: #3b1969;
   color: var(--gold-bright);
   text-transform: uppercase;
   font-size: 12px;
@@ -5132,35 +5132,35 @@ const Arena3DEngine = (() => {
   const SCENERIES = {
     donana: {
       name: 'Puerto de Huelva',
-      sky: ['#091b2e', '#163b54', '#b45309', '#f59e0b', '#10261c'],
-      sun: 'rgba(254, 240, 138, 0.88)',
-      sunGlow: 'rgba(245, 158, 11, 0.34)',
-      hills: 'rgba(9, 28, 36, 0.72)',
-      ground: ['#14532d', '#1e4620', '#854d0e', '#451a03']
+      sky: ['#1b1038', '#312e81', '#ea580c', '#fbbf24', '#1e1b4b'],
+      sun: 'rgba(254, 240, 138, 0.94)',
+      sunGlow: 'rgba(251, 146, 60, 0.42)',
+      hills: 'rgba(30, 27, 75, 0.72)',
+      ground: ['#1d4ed8', '#0284c7', '#c2410c', '#431407']
     },
     tinto: {
       name: 'Campos de Palos',
-      sky: ['#071324', '#1d3557', '#9a3412', '#ea580c', '#2a120a'],
-      sun: 'rgba(255, 237, 213, 0.90)',
-      sunGlow: 'rgba(234, 88, 12, 0.38)',
-      hills: 'rgba(42, 18, 14, 0.78)',
-      ground: ['#431407', '#7c2d12', '#92400e', '#290d05']
+      sky: ['#1e1b4b', '#6d28d9', '#f43f5e', '#fde047', '#3b0764'],
+      sun: 'rgba(255, 247, 237, 0.92)',
+      sunGlow: 'rgba(244, 63, 94, 0.36)',
+      hills: 'rgba(76, 29, 149, 0.72)',
+      ground: ['#15803d', '#16a34a', '#a16207', '#422006']
     },
     aracena: {
       name: 'Minas de Riotinto',
-      sky: ['#06202a', '#0f4c5c', '#15803d', '#86efac', '#0a2614'],
-      sun: 'rgba(254, 249, 195, 0.86)',
-      sunGlow: 'rgba(74, 222, 128, 0.25)',
-      hills: 'rgba(6, 44, 27, 0.76)',
-      ground: ['#14532d', '#166534', '#3f6212', '#1a2e05']
+      sky: ['#2e1065', '#701a75', '#dc2626', '#fb923c', '#450a0a'],
+      sun: 'rgba(254, 215, 170, 0.92)',
+      sunGlow: 'rgba(220, 38, 38, 0.40)',
+      hills: 'rgba(69, 10, 10, 0.78)',
+      ground: ['#9a3412', '#c2410c', '#b45309', '#431407']
     },
     odiel: {
       name: 'Plaza de las Monjas',
-      sky: ['#0c1230', '#312e81', '#be185d', '#f9a8d4', '#12182b'],
-      sun: 'rgba(252, 231, 243, 0.90)',
-      sunGlow: 'rgba(244, 114, 182, 0.36)',
-      hills: 'rgba(30, 27, 75, 0.74)',
-      ground: ['#0c4a6e', '#0369a1', '#0e7490', '#082f49']
+      sky: ['#1e1038', '#4c1d95', '#db2777', '#f9a8d4', '#2e1065'],
+      sun: 'rgba(253, 242, 248, 0.92)',
+      sunGlow: 'rgba(236, 72, 153, 0.40)',
+      hills: 'rgba(46, 16, 101, 0.76)',
+      ground: ['#7e22ce', '#9333ea', '#c026d3', '#3b0764']
     }
   };
 
@@ -5313,292 +5313,324 @@ const Arena3DEngine = (() => {
     const topX = (dx, dy) => ox + dx * facing + lean * dy;
     const topY = (dy) => oy + dy + breath;
 
-    if (type === 'lynx') {
-      // ---- LINCE IBÉRICO 3D (Golden-ochre spotted coat, tufted ears, white ruff) ----
-      const hip = pr(topX(-0.35, 0.65), topY(0.65), oz);
-      const chest = pr(topX(0.32, 0.85), topY(0.85), oz);
-      const head = pr(topX(0.55, 1.38), topY(1.38), oz + 0.08);
-      const footBL = pr(ox - 0.55 * facing, 0.14, oz - 0.22);
-      const footBR = pr(ox - 0.28 * facing, 0.14, oz + 0.22);
-      const pawF = pr(ropeGrip.x, ropeGrip.y, ropeGrip.z);
-      const tailTip = pr(topX(-0.78, 0.88 + Math.sin(t * 8) * 0.08), topY(0.95), oz - 0.1);
+    if (type === 'sailor') {
+      // ---- MARINERO/A DEL PUERTO DE HUELVA 3D (Camiseta marinera a rayas, gorra amarilla/azul, pañuelo rojo) ----
+      const hip = pr(topX(-0.08, 0.72), topY(0.72), oz);
+      const chest = pr(topX(0.02, 1.24), topY(1.24), oz);
+      const head = pr(topX(0.08, 1.70), topY(1.70), oz + 0.04);
+      const footL = pr(ox - 0.34 * facing, 0.12, oz - 0.18);
+      const footR = pr(ox + 0.24 * facing, 0.12, oz + 0.18);
+      const handF = pr(ropeGrip.x, ropeGrip.y, ropeGrip.z);
+      const handB = pr(ropeGrip.x - 0.24 * facing, ropeGrip.y + 0.02, ropeGrip.z - 0.10);
+      if (!hip || !chest || !head || !handF) return;
 
-      if (!hip || !chest || !head || !pawF) return;
-
-      // Back leg + tail
+      // Back leg & back arm
       queue.push({
-        z: oz - 0.2,
+        z: oz - 0.18,
         draw: () => {
-          if (footBL) drawCapsule3D(hip, footBL, 0.17, 0.11, '#d98a36', '#7c4310');
-          if (tailTip) {
-            drawCapsule3D(hip, tailTip, 0.11, 0.08, '#e59a45', '#7c4310');
-            drawSphere3D(tailTip, 0.09, '#1f2937', '#4b5563', '#030712');
+          if (footL) {
+            drawCapsule3D(hip, footL, 0.15, 0.11, '#1e3a8a', '#0f172a');
+            drawSphere3D(footL, 0.13, '#1e293b', '#475569', '#020617');
+          }
+          if (handB) {
+            drawCapsule3D(chest, handB, 0.11, 0.085, '#38bdf8', '#0369a1');
+            drawSphere3D(handB, 0.10, '#fde68a', '#fffbeb', '#d97706');
           }
         }
       });
 
-      // Sculpted torso
+      // Sailor torso (white + navy stripes + red neckerchief)
       queue.push({
         z: oz,
         draw: () => {
-          drawCapsule3D(hip, chest, 0.36, 0.40, '#f5b35d', '#9a5216');
-          // White chest ruff
-          const pRuff = pr(topX(0.45, 0.92), topY(0.92), oz + 0.14);
-          if (pRuff) drawSphere3D(pRuff, 0.24, '#fef3c7', '#ffffff', '#d6b47c');
-          // Characteristic lynx dark spots on flank
-          const sp1 = pr(topX(-0.1, 0.82), topY(0.82), oz + 0.32);
-          const sp2 = pr(topX(0.12, 0.72), topY(0.72), oz + 0.34);
-          const sp3 = pr(topX(-0.24, 0.68), topY(0.68), oz + 0.30);
-          [sp1, sp2, sp3].forEach(sp => sp && drawSphere3D(sp, 0.065, '#451a03', '#78350f', '#1c0a00'));
+          drawCapsule3D(hip, chest, 0.27, 0.30, '#f8fafc', '#cbd5e1');
+          // Classic blue maritime stripes
+          for (let i = 0; i < 3; i++) {
+            const sy = 0.86 + i * 0.16;
+            const pSt = pr(topX(-0.02, sy), topY(sy), oz + 0.22);
+            if (pSt) drawSphere3D(pSt, 0.13, '#0284c7', '#38bdf8', '#0c4a6e');
+          }
+          // Red sailor neckerchief
+          const pScarf = pr(topX(0.14, 1.38), topY(1.38), oz + 0.18);
+          if (pScarf) drawSphere3D(pScarf, 0.13, '#ef4444', '#fca5a5', '#991b1b');
         }
       });
 
       // Front leg & arm pulling rope
       queue.push({
-        z: oz + 0.22,
+        z: oz + 0.20,
         draw: () => {
-          if (footBR) drawCapsule3D(hip, footBR, 0.18, 0.12, '#f5b35d', '#8c4b14');
-          drawCapsule3D(chest, pawF, 0.16, 0.11, '#f8be6e', '#9a5216');
-          drawSphere3D(pawF, 0.12, '#fef3c7', '#ffffff', '#b45309');
+          if (footR) {
+            drawCapsule3D(hip, footR, 0.16, 0.12, '#1d4ed8', '#172554');
+            drawSphere3D(footR, 0.13, '#0f172a', '#334155', '#020617');
+          }
+          drawCapsule3D(chest, handF, 0.12, 0.09, '#f8fafc', '#94a3b8');
+          drawSphere3D(handF, 0.11, '#fdba74', '#ffedd5', '#c2410c');
         }
       });
 
-      // Head, tufted ears, facial whiskers & amber eyes
+      // Head, expressive face & yellow-gold sailor cap with navy visor
       queue.push({
         z: oz + 0.28,
         draw: () => {
-          // Ears + black signature lynx tufts
-          const e1a = pr(topX(0.42, 1.62), topY(1.62), oz - 0.08);
-          const e1b = pr(topX(0.58, 1.62), topY(1.62), oz - 0.08);
-          const e1t = pr(topX(0.46, 1.98), topY(1.98), oz - 0.10);
-          const e2a = pr(topX(0.48, 1.64), topY(1.64), oz + 0.20);
-          const e2b = pr(topX(0.64, 1.64), topY(1.64), oz + 0.20);
-          const e2t = pr(topX(0.54, 2.02), topY(2.02), oz + 0.22);
-          if (e1a && e1b && e1t) {
-            drawCone3D(e1a, e1b, e1t, '#f5b35d', '#7c4310');
-            drawSphere3D(e1t, 0.055, '#111827', '#374151', '#000');
-          }
-          if (e2a && e2b && e2t) {
-            drawCone3D(e2a, e2b, e2t, '#fcd34d', '#9a5216');
-            drawSphere3D(e2t, 0.06, '#111827', '#374151', '#000');
-          }
-
-          drawSphere3D(head, 0.34, '#f5b35d', '#fde68a', '#92400e');
-          // Side facial ruffs
-          const cheek = pr(topX(0.50, 1.24), topY(1.24), oz + 0.30);
-          if (cheek) drawSphere3D(cheek, 0.16, '#fef3c7', '#ffffff', '#b45309');
-          // Snout + pink nose
-          const snout = pr(topX(0.80, 1.32), topY(1.32), oz + 0.18);
-          if (snout) {
-            drawSphere3D(snout, 0.14, '#fef3c7', '#ffffff', '#d6b47c');
-            const nose = pr(topX(0.91, 1.36), topY(1.36), oz + 0.22);
-            if (nose) drawSphere3D(nose, 0.055, '#f43f5e', '#fda4af', '#881337');
-          }
-          // Bright amber eye
-          const eye = pr(topX(0.68, 1.47), topY(1.47), oz + 0.34);
+          drawSphere3D(head, 0.29, '#fdba74', '#ffedd5', '#c2410c');
+          // Hair back
+          const hair = pr(topX(-0.14, 1.72), topY(1.72), oz - 0.02);
+          if (hair) drawSphere3D(hair, 0.20, '#78350f', '#b45309', '#451a03');
+          // Bright sailor cap crown (sunny yellow + navy band + anchor gold button)
+          const capCrown = pr(topX(0.06, 1.94), topY(1.94), oz + 0.04);
+          if (capCrown) drawSphere3D(capCrown, 0.27, '#facc15', '#fef08a', '#ca8a04');
+          const capVisor = pr(topX(0.28, 1.84), topY(1.84), oz + 0.12);
+          if (capVisor) drawSphere3D(capVisor, 0.14, '#1e3a8a', '#3b82f6', '#0f172a');
+          const anchorBadge = pr(topX(0.24, 1.98), topY(1.98), oz + 0.22);
+          if (anchorBadge) drawSphere3D(anchorBadge, 0.065, '#f59e0b', '#fef9c3', '#92400e');
+          // Cheerful eyes & rosy cheek
+          const eye = pr(topX(0.24, 1.73), topY(1.73), oz + 0.26);
           if (eye) {
-            drawSphere3D(eye, 0.075, '#facc15', '#fef9c3', '#a16207');
-            drawSphere3D(eye, 0.038, '#0f172a', '#334155', '#000');
+            drawSphere3D(eye, 0.06, '#ffffff', '#ffffff', '#cbd5e1');
+            drawSphere3D(eye, 0.032, '#0f172a', '#1e293b', '#000000');
           }
+          const cheek = pr(topX(0.22, 1.62), topY(1.62), oz + 0.25);
+          if (cheek) drawSphere3D(cheek, 0.055, '#fb7185', '#fecdd3', '#e11d48');
         }
       });
-    } else if (type === 'flamingo') {
-      // ---- FLAMENCO ROSA 3D (Coral pink plumage, S-neck, flapping wing, curved beak) ----
-      const body = pr(topX(0, 1.05), topY(1.05), oz);
-      const kneeL = pr(ox - 0.18 * facing, 0.56, oz - 0.12);
-      const footL = pr(ox - 0.38 * facing, 0.08, oz - 0.14);
-      const kneeR = pr(ox + 0.05 * facing, 0.58, oz + 0.14);
-      const footR = pr(ox - 0.12 * facing, 0.08, oz + 0.16);
-      const neckMid = pr(topX(0.32, 1.48), topY(1.48), oz + 0.04);
-      const head = pr(topX(0.48, 1.88), topY(1.88), oz + 0.08);
-      const wingGrip = pr(ropeGrip.x, ropeGrip.y, ropeGrip.z);
-      if (!body || !neckMid || !head || !wingGrip) return;
-
-      queue.push({
-        z: oz - 0.12,
-        draw: () => {
-          if (kneeL && footL) {
-            drawCapsule3D(body, kneeL, 0.06, 0.045, '#fb7185', '#9f1239');
-            drawCapsule3D(kneeL, footL, 0.045, 0.04, '#fb7185', '#9f1239');
-          }
-        }
-      });
-
-      queue.push({
-        z: oz,
-        draw: () => {
-          if (kneeR && footR) {
-            drawCapsule3D(body, kneeR, 0.06, 0.045, '#fda4af', '#be123c');
-            drawCapsule3D(kneeR, footR, 0.045, 0.04, '#fda4af', '#be123c');
-          }
-          // Plump coral body
-          drawSphere3D(body, 0.42, '#fb7185', '#fecdd3', '#be123c');
-          // Layered wing reaching to rope + flapping on pull
-          const wingFlap = animState.mode === 'pull' ? Math.sin(t * 24) * 0.16 : 0;
-          const pWingMid = pr(topX(0.12, 1.12 + wingFlap), topY(1.12 + wingFlap), oz + 0.30);
-          if (pWingMid) drawCapsule3D(pWingMid, wingGrip, 0.22, 0.10, '#fda4af', '#e11d48');
-        }
-      });
-
-      queue.push({
-        z: oz + 0.15,
-        draw: () => {
-          // Graceful S-curved 3D neck
-          const neckBase = pr(topX(0.28, 1.20), topY(1.20), oz + 0.04);
-          if (neckBase) {
-            drawCapsule3D(neckBase, neckMid, 0.12, 0.095, '#fda4af', '#e11d48');
-            drawCapsule3D(neckMid, head, 0.095, 0.085, '#fecdd3', '#e11d48');
-          }
-          drawSphere3D(head, 0.21, '#fb7185', '#ffe4e6', '#be123c');
-          // Curved pink & black beak
-          const b1 = pr(topX(0.64, 1.92), topY(1.92), oz + 0.10);
-          const b2 = pr(topX(0.64, 1.80), topY(1.80), oz + 0.10);
-          const bTip = pr(topX(0.92, 1.72), topY(1.72), oz + 0.12);
-          if (b1 && b2 && bTip) {
-            drawCone3D(b1, b2, bTip, '#1e293b', '#fda4af');
-          }
-          const eye = pr(topX(0.56, 1.93), topY(1.93), oz + 0.25);
-          if (eye) {
-            drawSphere3D(eye, 0.055, '#fef08a', '#ffffff', '#ca8a04');
-            drawSphere3D(eye, 0.028, '#0f172a', '#1e293b', '#000');
-          }
-        }
-      });
-    } else if (type === 'boar') {
-      // ---- JABALÍ DE ARACENA 3D (Muscular umber coat, bristled crest, white curved tusks) ----
-      const hip = pr(topX(-0.36, 0.68), topY(0.68), oz);
-      const chest = pr(topX(0.30, 0.82), topY(0.82), oz);
-      const head = pr(topX(0.58, 1.05), topY(1.05), oz + 0.06);
-      const footBL = pr(ox - 0.50 * facing, 0.12, oz - 0.22);
-      const footBR = pr(ox - 0.18 * facing, 0.12, oz + 0.22);
-      const hoofF = pr(ropeGrip.x, ropeGrip.y, ropeGrip.z);
-      if (!hip || !chest || !head || !hoofF) return;
-
-      queue.push({
-        z: oz - 0.2,
-        draw: () => {
-          if (footBL) drawCapsule3D(hip, footBL, 0.17, 0.10, '#78350f', '#291002');
-        }
-      });
-
-      queue.push({
-        z: oz,
-        draw: () => {
-          // Muscular torso
-          drawCapsule3D(hip, chest, 0.42, 0.46, '#92400e', '#3b1706');
-          // Bristled dorsal mane
-          for (let i = 0; i < 4; i++) {
-            const mx = -0.25 + i * 0.22;
-            const mBase = pr(topX(mx, 1.12), topY(1.12), oz);
-            const mTip = pr(topX(mx - 0.08, 1.38), topY(1.38), oz);
-            if (mBase && mTip) drawCapsule3D(mBase, mTip, 0.09, 0.03, '#451a03', '#1c0a00');
-          }
-        }
-      });
-
-      queue.push({
-        z: oz + 0.22,
-        draw: () => {
-          if (footBR) {
-            drawCapsule3D(hip, footBR, 0.18, 0.11, '#92400e', '#3b1706');
-            drawSphere3D(footBR, 0.11, '#1e293b', '#475569', '#020617');
-          }
-          drawCapsule3D(chest, hoofF, 0.17, 0.11, '#a16207', '#451a03');
-          drawSphere3D(hoofF, 0.12, '#1e293b', '#475569', '#020617');
-        }
-      });
-
-      queue.push({
-        z: oz + 0.28,
-        draw: () => {
-          drawSphere3D(head, 0.36, '#78350f', '#b45309', '#2c0f04');
-          // Ears
-          const ear = pr(topX(0.40, 1.38), topY(1.38), oz + 0.16);
-          if (ear) drawSphere3D(ear, 0.13, '#78350f', '#a16207', '#2c0f04');
-          // Snout
-          const snout = pr(topX(0.92, 0.98), topY(0.98), oz + 0.12);
-          if (snout) drawSphere3D(snout, 0.17, '#d97757', '#fca5a5', '#7c2d12');
-          // Gleaming ivory 3D curved tusks!
-          const tBase1 = pr(topX(0.76, 0.90), topY(0.90), oz + 0.22);
-          const tBase2 = pr(topX(0.84, 0.92), topY(0.92), oz + 0.22);
-          const tTip = pr(topX(0.96, 1.24), topY(1.24), oz + 0.24);
-          if (tBase1 && tBase2 && tTip) {
-            drawCone3D(tBase1, tBase2, tTip, '#ffffff', '#e2e8f0');
-          }
-          // Fierce bright eye
-          const eye = pr(topX(0.68, 1.15), topY(1.15), oz + 0.32);
-          if (eye) {
-            drawSphere3D(eye, 0.07, '#fef08a', '#ffffff', '#b45309');
-            drawSphere3D(eye, 0.036, '#0f172a', '#1e293b', '#000');
-          }
-        }
-      });
-    } else if (type === 'chameleon') {
-      // ---- CAMALEÓN DE DOÑANA 3D (Emerald casque crest, coiled spiral tail, turret eye) ----
-      const hip = pr(topX(-0.34, 0.72), topY(0.72), oz);
-      const chest = pr(topX(0.24, 0.92), topY(0.92), oz);
-      const head = pr(topX(0.54, 1.18), topY(1.18), oz + 0.06);
-      const footB = pr(ox - 0.36 * facing, 0.14, oz + 0.16);
+    } else if (type === 'farmer') {
+      // ---- AGRICULTORA DE PALOS (FRESAS) 3D (Peto vaquero, camisa coral, sombrero de paja con cinta roja) ----
+      const hip = pr(topX(-0.08, 0.72), topY(0.72), oz);
+      const chest = pr(topX(0.02, 1.24), topY(1.24), oz);
+      const head = pr(topX(0.08, 1.70), topY(1.70), oz + 0.04);
+      const footL = pr(ox - 0.34 * facing, 0.12, oz - 0.18);
+      const footR = pr(ox + 0.24 * facing, 0.12, oz + 0.18);
       const handF = pr(ropeGrip.x, ropeGrip.y, ropeGrip.z);
+      const handB = pr(ropeGrip.x - 0.24 * facing, ropeGrip.y + 0.02, ropeGrip.z - 0.10);
       if (!hip || !chest || !head || !handF) return;
 
-      // Spiral coiled tail
       queue.push({
-        z: oz - 0.1,
+        z: oz - 0.18,
         draw: () => {
-          let prev = hip;
-          for (let i = 1; i <= 6; i++) {
-            const ang = i * 0.85 + Math.sin(t * 4) * 0.12;
-            const rad = 0.36 - i * 0.035;
-            const tx = topX(-0.56 - Math.cos(ang) * rad, 0.68 + Math.sin(ang) * rad);
-            const ty = topY(0.78 + Math.sin(ang) * rad);
-            const pt = pr(tx, ty, oz - 0.06);
-            if (prev && pt) {
-              drawCapsule3D(prev, pt, 0.11 - i * 0.011, 0.09 - i * 0.011, '#34d399', '#047857');
-            }
-            prev = pt;
+          if (footL) {
+            drawCapsule3D(hip, footL, 0.15, 0.11, '#2563eb', '#1e3a8a');
+            drawSphere3D(footL, 0.13, '#78350f', '#b45309', '#451a03');
+          }
+          if (handB) {
+            drawCapsule3D(chest, handB, 0.11, 0.085, '#fb7185', '#be123c');
+            drawSphere3D(handB, 0.10, '#f5c29b', '#ffedd5', '#b45309');
           }
         }
       });
 
+      // Coral shirt + denim overalls + golden buttons
       queue.push({
         z: oz,
         draw: () => {
-          drawCapsule3D(hip, chest, 0.35, 0.38, '#34d399', '#065f46');
-          // Vivid turquoise stripes along flank
-          for (let i = 0; i < 3; i++) {
-            const st = pr(topX(-0.18 + i * 0.18, 0.86 + i * 0.04), topY(0.86 + i * 0.04), oz + 0.30);
-            if (st) drawSphere3D(st, 0.10, '#2dd4bf', '#99f6e4', '#0f766e');
-          }
+          drawCapsule3D(hip, chest, 0.27, 0.30, '#fb7185', '#be123c');
+          // Denim overalls front
+          const bib = pr(topX(0.06, 0.98), topY(0.98), oz + 0.18);
+          if (bib) drawSphere3D(bib, 0.23, '#2563eb', '#60a5fa', '#1e3a8a');
+          const btn1 = pr(topX(0.14, 1.14), topY(1.14), oz + 0.34);
+          if (btn1) drawSphere3D(btn1, 0.048, '#facc15', '#fef9c3', '#a16207');
+          // Strawberry emblem on pocket
+          const berry = pr(topX(0.16, 0.94), topY(0.94), oz + 0.35);
+          if (berry) drawSphere3D(berry, 0.06, '#ef4444', '#fca5a5', '#991b1b');
         }
       });
 
       queue.push({
-        z: oz + 0.2,
+        z: oz + 0.20,
         draw: () => {
-          if (footB) drawCapsule3D(hip, footB, 0.14, 0.10, '#4ade80', '#065f46');
-          drawCapsule3D(chest, handF, 0.14, 0.10, '#4ade80', '#047857');
-          drawSphere3D(handF, 0.11, '#a7f3d0', '#ecfdf5', '#059669');
+          if (footR) {
+            drawCapsule3D(hip, footR, 0.16, 0.12, '#3b82f6', '#1e40af');
+            drawSphere3D(footR, 0.13, '#92400e', '#d97706', '#451a03');
+          }
+          drawCapsule3D(chest, handF, 0.12, 0.09, '#f43f5e', '#9f1239');
+          drawSphere3D(handF, 0.11, '#f5c29b', '#ffedd5', '#b45309');
         }
       });
 
+      // Head, dark braid & wide golden straw sunhat with strawberry ribbon
       queue.push({
         z: oz + 0.28,
         draw: () => {
-          // Iconic tall casque helmet crest
-          const c1 = pr(topX(0.32, 1.24), topY(1.24), oz + 0.06);
-          const c2 = pr(topX(0.62, 1.30), topY(1.30), oz + 0.06);
-          const cTip = pr(topX(0.36, 1.72), topY(1.72), oz + 0.06);
-          if (c1 && c2 && cTip) drawCone3D(c1, c2, cTip, '#6ee7b7', '#047857');
-
-          drawSphere3D(head, 0.32, '#10b981', '#6ee7b7', '#064e3b');
-          // Big swiveling chameleon turret eye!
-          const eye = pr(topX(0.60, 1.24), topY(1.24), oz + 0.34);
+          // Ponytail / braid behind head
+          const braid = pr(topX(-0.24, 1.56), topY(1.56), oz - 0.04);
+          if (braid) drawCapsule3D(head, braid, 0.14, 0.08, '#451a03', '#1c0a00');
+          drawSphere3D(head, 0.28, '#f5c29b', '#ffedd5', '#b45309');
+          // Wide straw sunhat brim
+          const brimL = pr(topX(-0.34, 1.88), topY(1.88), oz + 0.04);
+          const brimR = pr(topX(0.46, 1.90), topY(1.90), oz + 0.06);
+          if (brimL && brimR) drawCapsule3D(brimL, brimR, 0.085, 0.085, '#fde047', '#ca8a04');
+          // Hat crown + red ribbon
+          const hatTop = pr(topX(0.06, 2.02), topY(2.02), oz + 0.04);
+          if (hatTop) drawSphere3D(hatTop, 0.22, '#facc15', '#fef9c3', '#a16207');
+          const ribbon = pr(topX(0.22, 1.94), topY(1.94), oz + 0.18);
+          if (ribbon) drawSphere3D(ribbon, 0.08, '#ef4444', '#fda4af', '#991b1b');
+          // Eye & smile blush
+          const eye = pr(topX(0.24, 1.72), topY(1.72), oz + 0.25);
           if (eye) {
-            drawSphere3D(eye, 0.13, '#fbbf24', '#fef08a', '#b45309');
-            const pupil = pr(topX(0.64 + Math.sin(t * 3) * 0.03, 1.25), topY(1.25), oz + 0.44);
-            if (pupil) drawSphere3D(pupil, 0.048, '#0f172a', '#334155', '#000');
+            drawSphere3D(eye, 0.058, '#ffffff', '#ffffff', '#cbd5e1');
+            drawSphere3D(eye, 0.030, '#0f172a', '#1e293b', '#000000');
           }
+          const cheek = pr(topX(0.22, 1.61), topY(1.61), oz + 0.24);
+          if (cheek) drawSphere3D(cheek, 0.055, '#fb7185', '#fecdd3', '#e11d48');
+        }
+      });
+    } else if (type === 'firefighter') {
+      // ---- BOMBERO/A DE HUELVA 3D (Casco amarillo/rojo con visera, chaquetón rojo con bandas reflectantes flúor) ----
+      const hip = pr(topX(-0.08, 0.72), topY(0.72), oz);
+      const chest = pr(topX(0.02, 1.26), topY(1.26), oz);
+      const head = pr(topX(0.08, 1.72), topY(1.72), oz + 0.04);
+      const footL = pr(ox - 0.34 * facing, 0.12, oz - 0.18);
+      const footR = pr(ox + 0.24 * facing, 0.12, oz + 0.18);
+      const handF = pr(ropeGrip.x, ropeGrip.y, ropeGrip.z);
+      const handB = pr(ropeGrip.x - 0.24 * facing, ropeGrip.y + 0.02, ropeGrip.z - 0.10);
+      if (!hip || !chest || !head || !handF) return;
+
+      queue.push({
+        z: oz - 0.18,
+        draw: () => {
+          if (footL) {
+            drawCapsule3D(hip, footL, 0.16, 0.12, '#334155', '#0f172a');
+            drawSphere3D(footL, 0.14, '#0f172a', '#475569', '#020617');
+          }
+          if (handB) {
+            drawCapsule3D(chest, handB, 0.12, 0.09, '#dc2626', '#7f1d1d');
+            drawSphere3D(handB, 0.11, '#facc15', '#fef08a', '#a16207');
+          }
+        }
+      });
+
+      // Red turnout coat + neon-yellow reflective stripes
+      queue.push({
+        z: oz,
+        draw: () => {
+          drawCapsule3D(hip, chest, 0.29, 0.32, '#ef4444', '#991b1b');
+          // Reflective hi-vis yellow stripes across jacket
+          const st1 = pr(topX(0.02, 0.90), topY(0.90), oz + 0.22);
+          const st2 = pr(topX(0.05, 1.12), topY(1.12), oz + 0.22);
+          if (st1) drawSphere3D(st1, 0.15, '#fde047', '#fef9c3', '#ca8a04');
+          if (st2) drawSphere3D(st2, 0.15, '#fde047', '#fef9c3', '#ca8a04');
+        }
+      });
+
+      queue.push({
+        z: oz + 0.20,
+        draw: () => {
+          if (footR) {
+            drawCapsule3D(hip, footR, 0.17, 0.12, '#475569', '#0f172a');
+            drawSphere3D(footR, 0.14, '#0f172a', '#334155', '#020617');
+          }
+          drawCapsule3D(chest, handF, 0.13, 0.095, '#ef4444', '#991b1b');
+          drawSphere3D(handF, 0.12, '#facc15', '#fef08a', '#a16207');
+        }
+      });
+
+      // Head + iconic firefighter helmet with crest & visor
+      queue.push({
+        z: oz + 0.28,
+        draw: () => {
+          drawSphere3D(head, 0.28, '#f5c29b', '#ffedd5', '#b45309');
+          // Firefighter helmet dome (bright yellow-gold) + back neck guard
+          const helm = pr(topX(0.04, 1.93), topY(1.93), oz + 0.04);
+          if (helm) drawSphere3D(helm, 0.30, '#facc15', '#fef08a', '#b45309');
+          const neckGuard = pr(topX(-0.24, 1.76), topY(1.76), oz + 0.02);
+          if (neckGuard) drawSphere3D(neckGuard, 0.15, '#eab308', '#fef08a', '#a16207');
+          // Red helmet top crest
+          const c1 = pr(topX(-0.08, 2.12), topY(2.12), oz + 0.04);
+          const c2 = pr(topX(0.18, 2.10), topY(2.10), oz + 0.04);
+          const cTip = pr(topX(0.06, 2.28), topY(2.28), oz + 0.04);
+          if (c1 && c2 && cTip) drawCone3D(c1, c2, cTip, '#ef4444', '#991b1b');
+          // Translucent cyan visor & determined eye
+          const visor = pr(topX(0.26, 1.84), topY(1.84), oz + 0.16);
+          if (visor) drawSphere3D(visor, 0.12, '#38bdf8', '#e0f2fe', '#0284c7');
+          const eye = pr(topX(0.23, 1.72), topY(1.72), oz + 0.25);
+          if (eye) {
+            drawSphere3D(eye, 0.058, '#ffffff', '#ffffff', '#cbd5e1');
+            drawSphere3D(eye, 0.032, '#0f172a', '#1e293b', '#000000');
+          }
+        }
+      });
+    } else if (type === 'doctor') {
+      // ---- MÉDICA / SANITARIA DE HUELVA 3D (Bata blanca, pijama turquesa, estetoscopio y cruz roja) ----
+      const hip = pr(topX(-0.08, 0.72), topY(0.72), oz);
+      const chest = pr(topX(0.02, 1.24), topY(1.24), oz);
+      const head = pr(topX(0.08, 1.70), topY(1.70), oz + 0.04);
+      const footL = pr(ox - 0.34 * facing, 0.12, oz - 0.18);
+      const footR = pr(ox + 0.24 * facing, 0.12, oz + 0.18);
+      const handF = pr(ropeGrip.x, ropeGrip.y, ropeGrip.z);
+      const handB = pr(ropeGrip.x - 0.24 * facing, ropeGrip.y + 0.02, ropeGrip.z - 0.10);
+      if (!hip || !chest || !head || !handF) return;
+
+      queue.push({
+        z: oz - 0.18,
+        draw: () => {
+          if (footL) {
+            drawCapsule3D(hip, footL, 0.15, 0.11, '#14b8a6', '#0f766e');
+            drawSphere3D(footL, 0.13, '#f8fafc', '#ffffff', '#94a3b8');
+          }
+          if (handB) {
+            drawCapsule3D(chest, handB, 0.11, 0.085, '#e2e8f0', '#94a3b8');
+            drawSphere3D(handB, 0.10, '#38bdf8', '#bae6fd', '#0284c7');
+          }
+        }
+      });
+
+      // Crisp white lab coat + teal scrubs + red cross + stethoscope
+      queue.push({
+        z: oz,
+        draw: () => {
+          drawCapsule3D(hip, chest, 0.28, 0.31, '#ffffff', '#cbd5e1');
+          // Teal scrubs inner V
+          const scrub = pr(topX(0.14, 1.16), topY(1.16), oz + 0.22);
+          if (scrub) drawSphere3D(scrub, 0.15, '#14b8a6', '#5eead4', '#0f766e');
+          // Red medical badge on coat
+          const badge = pr(topX(0.14, 0.94), topY(0.94), oz + 0.28);
+          if (badge) drawSphere3D(badge, 0.08, '#ef4444', '#fca5a5', '#b91c1c');
+          // Stethoscope hanging around neck
+          const stL = pr(topX(0.06, 1.40), topY(1.40), oz + 0.22);
+          const stB = pr(topX(0.18, 1.12), topY(1.12), oz + 0.28);
+          if (stL && stB) {
+            drawCapsule3D(stL, stB, 0.04, 0.04, '#334155', '#0f172a');
+            drawSphere3D(stB, 0.065, '#cbd5e1', '#ffffff', '#475569');
+          }
+        }
+      });
+
+      queue.push({
+        z: oz + 0.20,
+        draw: () => {
+          if (footR) {
+            drawCapsule3D(hip, footR, 0.16, 0.12, '#2dd4bf', '#0f766e');
+            drawSphere3D(footR, 0.13, '#ffffff', '#ffffff', '#cbd5e1');
+          }
+          drawCapsule3D(chest, handF, 0.12, 0.09, '#ffffff', '#cbd5e1');
+          drawSphere3D(handF, 0.11, '#38bdf8', '#bae6fd', '#0284c7');
+        }
+      });
+
+      // Head, dark hair bun & white medical headband with red cross
+      queue.push({
+        z: oz + 0.28,
+        draw: () => {
+          // Hair bun behind head
+          const bun = pr(topX(-0.24, 1.78), topY(1.78), oz - 0.02);
+          if (bun) drawSphere3D(bun, 0.16, '#3b1706', '#78350f', '#1c0a00');
+          drawSphere3D(head, 0.28, '#f5c29b', '#ffedd5', '#b45309');
+          // Hair cap
+          const hairTop = pr(topX(-0.04, 1.86), topY(1.86), oz + 0.02);
+          if (hairTop) drawSphere3D(hairTop, 0.24, '#451a03', '#78350f', '#1c0a00');
+          // White medical cap / headband with red cross
+          const medCap = pr(topX(0.10, 2.02), topY(2.02), oz + 0.08);
+          if (medCap) drawSphere3D(medCap, 0.16, '#ffffff', '#ffffff', '#cbd5e1');
+          const crossDot = pr(topX(0.20, 2.03), topY(2.03), oz + 0.20);
+          if (crossDot) drawSphere3D(crossDot, 0.06, '#ef4444', '#fca5a5', '#b91c1c');
+          // Cheerful eyes
+          const eye = pr(topX(0.24, 1.72), topY(1.72), oz + 0.25);
+          if (eye) {
+            drawSphere3D(eye, 0.058, '#ffffff', '#ffffff', '#cbd5e1');
+            drawSphere3D(eye, 0.030, '#0f172a', '#1e293b', '#000000');
+          }
+          const cheek = pr(topX(0.22, 1.61), topY(1.61), oz + 0.24);
+          if (cheek) drawSphere3D(cheek, 0.055, '#fb7185', '#fecdd3', '#e11d48');
         }
       });
     }
@@ -5835,11 +5867,11 @@ const Arena3DEngine = (() => {
       }
     });
 
-    // 4 Sculpted 3D Animals
-    pushAnimalPrimitives(queue, 'flamingo', flamX, -0.15, 1, leftState, flamGrip, w, h, camX, camY, camZ);
-    pushAnimalPrimitives(queue, 'lynx', lynxX, 0.12, 1, leftState, lynxGrip, w, h, camX, camY, camZ);
-    pushAnimalPrimitives(queue, 'chameleon', chamX, -0.15, -1, rightState, chamGrip, w, h, camX, camY, camZ);
-    pushAnimalPrimitives(queue, 'boar', boarX, 0.12, -1, rightState, boarGrip, w, h, camX, camY, camZ);
+    // 4 Sculpted 3D Huelva Professions Characters (Marinero/a, Agricultora, Bombero/a, Médica)
+    pushAnimalPrimitives(queue, 'farmer', flamX, -0.15, 1, leftState, flamGrip, w, h, camX, camY, camZ);
+    pushAnimalPrimitives(queue, 'sailor', lynxX, 0.12, 1, leftState, lynxGrip, w, h, camX, camY, camZ);
+    pushAnimalPrimitives(queue, 'doctor', chamX, -0.15, -1, rightState, chamGrip, w, h, camX, camY, camZ);
+    pushAnimalPrimitives(queue, 'firefighter', boarX, 0.12, -1, rightState, boarGrip, w, h, camX, camY, camZ);
 
     // 3D Braided Catenary Rope + Waving Center Red Bandana
     const ropeStart = flamX + 0.35;
