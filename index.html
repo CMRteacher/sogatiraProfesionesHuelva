@@ -6662,6 +6662,14 @@ const NEAEVisuals = (() => {
         return `<svg ${s}><circle cx="32" cy="32" r="27" fill="#cbd5e1" stroke="#475569" stroke-width="3"/><circle cx="32" cy="32" r="19" fill="#facc15" stroke="#a16207" stroke-width="2"/><text x="32" y="40" text-anchor="middle" font-size="22" font-weight="900" fill="#422006" font-family="Arial,sans-serif">2€</text></svg>`;
       case 'billete5':
         return `<svg ${s}><rect x="4" y="14" width="56" height="36" rx="5" fill="#cbd5e1" stroke="#334155" stroke-width="2.5"/><rect x="9" y="19" width="46" height="26" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/><text x="32" y="39" text-anchor="middle" font-size="22" font-weight="900" fill="#0f172a" font-family="Arial,sans-serif">5 €</text></svg>`;
+      case 'ancla':
+        return `<svg ${s}><circle cx="32" cy="14" r="6" fill="none" stroke="#1d4ed8" stroke-width="4.5"/><line x1="32" y1="20" x2="32" y2="52" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round"/><line x1="20" y1="28" x2="44" y2="28" stroke="#0284c7" stroke-width="4.5" stroke-linecap="round"/><path d="M14 40 C14 52 24 56 32 56 C40 56 50 52 50 40" fill="none" stroke="#1e3a8a" stroke-width="5" stroke-linecap="round"/></svg>`;
+      case 'casco':
+        return `<svg ${s}><path d="M12 40 C12 22 20 14 32 14 C44 14 52 22 52 40 Z" fill="#facc15" stroke="#a16207" stroke-width="2.5"/><rect x="8" y="38" width="48" height="8" rx="4" fill="#eab308" stroke="#854d0e" stroke-width="2.5"/><rect x="28" y="13" width="8" height="25" rx="3" fill="#ef4444" stroke="#991b1b" stroke-width="2"/></svg>`;
+      case 'botiquin':
+        return `<svg ${s}><rect x="22" y="12" width="20" height="10" rx="3" fill="none" stroke="#475569" stroke-width="4"/><rect x="10" y="20" width="44" height="34" rx="7" fill="#ffffff" stroke="#0f766e" stroke-width="3"/><rect x="28" y="27" width="8" height="20" rx="2" fill="#ef4444"/><rect x="22" y="33" width="20" height="8" rx="2" fill="#ef4444"/></svg>`;
+      case 'pan':
+        return `<svg ${s}><ellipse cx="32" cy="34" rx="24" ry="14" fill="#d97706" stroke="#78350f" stroke-width="2.5"/><path d="M18 26 L24 34 M28 24 L34 34 M38 26 L44 34" stroke="#fef08a" stroke-width="3" stroke-linecap="round"/></svg>`;
       case 'castana':
         return `<svg ${s}><path d="M32 10 C18 20 12 32 15 45 C18 54 46 54 49 45 C52 32 46 20 32 10 Z" fill="#7c2d12" stroke="#431407" stroke-width="2.5"/><ellipse cx="32" cy="48" rx="13" ry="6" fill="#d6b47c"/><ellipse cx="25" cy="30" rx="4" ry="8" fill="#c2410c" opacity="0.5"/></svg>`;
       case 'concha':
@@ -6925,38 +6933,46 @@ const QuestionVisuals = (() => {
   function renderThematicScene(txt) {
     const low = txt.toLowerCase();
     const map = [
-      ['lince', '🐆', 'Lince Ibérico de Doñana'],
-      ['flamenco', '🦩', 'Flamencos del Odiel'],
-      ['fresa', '🍓', 'Fresas de Huelva'],
-      ['arándano', '🫐', 'Arándanos de Moguer'],
+      ['mariner', '⚓', 'Marineros del Puerto de Huelva'],
+      ['pescador', '⛵', 'Pescadores de Isla Cristina'],
+      ['puerto', '⚓', 'Puerto de Huelva'],
+      ['bomber', '🚒', 'Bomberos de Huelva'],
+      ['médic', '🩺', 'Sanidad de Huelva'],
+      ['hospital', '🏥', 'Hospital Juan Ramón Jiménez'],
+      ['enfermer', '🩺', 'Enfermería y Salud'],
+      ['farmac', '💊', 'Farmacia de Huelva'],
+      ['panader', '🥖', 'Panadería Artesanal'],
+      ['pan', '🥖', 'Panadería de Huelva'],
+      ['agricultor', '👩‍🌾', 'Agricultura de Palos'],
+      ['fresa', '🍓', 'Fresas de Palos de la Frontera'],
+      ['arándano', '🫐', 'Frutos Rojos de Moguer'],
       ['naranja', '🍊', 'Naranjas de Huelva'],
-      ['castaña', '🌰', 'Castañas de Aracena'],
-      ['camaleón', '🦎', 'Camaleón del pinar'],
-      ['jabalí', '🐗', 'Jabalí de la Sierra'],
-      ['ciervo', '🦌', 'Ciervos de Doñana'],
-      ['águila', '🦅', 'Águila Imperial'],
-      ['concha', '🐚', 'Conchas de Mazagón'],
-      ['cangrejo', '🦀', 'Cangrejos de la costa'],
-      ['galápago', '🐢', 'Galápagos de la laguna'],
-      ['tortuga', '🐢', 'Tortugas de El Portil'],
-      ['pez', '🐟', 'Peces de la Ría'],
-      ['sardina', '🐟', 'Pesca de Isla Cristina'],
+      ['miner', '⛏️', 'Minería de Riotinto'],
+      ['riotinto', '⛏️', 'Minas de Riotinto'],
+      ['maestr', '🧑‍🏫', 'Maestras y Maestros de Huelva'],
+      ['colegio', '🏫', 'CEIP Muelle del Tinto'],
+      ['carpinter', '🪚', 'Carpintería de Ribera'],
+      ['policía', '👮‍♀️', 'Policía Local de Huelva'],
+      ['jardiner', '🌻', 'Jardinería Municipal'],
+      ['cociner', '👨‍🍳', 'Cocina Onubense'],
+      ['veterinari', '🩺', 'Clínica Veterinaria'],
+      ['electricist', '⚡', 'Energía Solar en Huelva'],
+      ['apicultor', '🍯', 'Apicultura de la Sierra'],
+      ['músic', '🎸', 'Músicos de Huelva'],
+      ['artesano', '🏺', 'Artesanía de Huelva'],
       ['barco', '⛵', 'Barcos de la Ría'],
-      ['velero', '⛵', 'Velero en la Ría'],
-      ['tren', '🚂', 'Tren minero / viaje'],
-      ['autobús', '🚌', 'Excursión escolar'],
-      ['libro', '📚', 'Biblioteca escolar'],
-      ['cuento', '📚', 'Cuentos del aula'],
+      ['tren', '🚂', 'Tren Minero de Riotinto'],
+      ['autobús', '🚌', 'Transporte Escolar'],
+      ['libro', '📚', 'Biblioteca Escolar'],
+      ['cuento', '📚', 'Librería y Biblioteca'],
       ['miel', '🍯', 'Miel de la Sierra'],
-      ['abeja', '🐝', 'Abejas polinizadoras'],
-      ['pino', '🌲', 'Pinares de Huelva'],
-      ['encina', '🌳', 'Dehesa de encinas'],
-      ['huerto', '🌱', 'Huerto escolar'],
-      ['euro', '💶', 'Euros en la vida diaria'],
-      ['billete', '💶', 'Dinero y cambio'],
+      ['aceite', '🫒', 'Almazara de Huelva'],
+      ['huerto', '🌱', 'Huerto Escolar'],
+      ['euro', '💶', 'Comercio Local (Euros)'],
+      ['billete', '💶', 'Dinero y Cambio'],
       ['€', '💶', 'Euros'],
-      ['reloj', '🕒', 'El reloj'],
-      ['hora', '🕒', 'Tiempo y horas']
+      ['reloj', '🕒', 'El Reloj'],
+      ['hora', '🕒', 'Tiempo y Horas']
     ];
     for (const [kw, emo, label] of map) {
       if (low.includes(kw)) {
@@ -7263,125 +7279,125 @@ const HUELVA_FACTS = [
     return drawn.it;
   }
 
-  // ---- CURATED PROBLEM BANKS (92+ DISTINCT CONTEXTUALIZED PROBLEMS) ----
+  // ---- CURATED PROBLEM BANKS (100% PROFESIONES DE HUELVA Y DEL SUR) ----
   const PROBLEMS_NEAE = [
-    { ic: '🍓', text: 'En una cesta de Palos hay 3 fresas y la profe añade 2 más. ¿Cuántas hay?', vis: '🍓🍓🍓 ➕ 🍓🍓', cor: 5 },
-    { ic: '🦩', text: 'En el Odiel descansan 4 flamencos y llegan 2 volando. ¿Cuántos hay ahora?', vis: '🦩🦩🦩🦩 ➕ 🦩🦩', cor: 6 },
-    { ic: '🐆', text: 'Vemos 3 linces en Doñana y salen 3 cachorros más. ¿Cuántos linces son?', vis: '🐆🐆🐆 ➕ 🐆🐆🐆', cor: 6 },
-    { ic: '🦎', text: 'Hay 5 camaleones en el pinar y se esconden 2. ¿Cuántos quedan visibles?', vis: '🦎🦎🦎🦎🦎 <span style="font-size:20px;color:#fb7185;">(se van 2)</span>', cor: 3 },
-    { ic: '🌰', text: 'En Aracena recogemos 6 castañas y asamos 2. ¿Cuántas castañas quedan?', vis: '🌰🌰🌰🌰🌰🌰 <span style="font-size:20px;color:#fb7185;">(asamos 2)</span>', cor: 4 },
-    { ic: '🐟', text: 'Nadan 5 peces en la Ría del Tinto y 3 se van al mar. ¿Cuántos quedan?', vis: '🐟🐟🐟🐟🐟 <span style="font-size:20px;color:#fb7185;">(se van 3)</span>', cor: 2 },
-    { ic: '🦆', text: 'En la laguna hay 2 patitos y llegan 5 amigos más. ¿Cuántos patitos nadan?', vis: '🦆🦆 ➕ 🦆🦆🦆🦆🦆', cor: 7 },
-    { ic: '🦌', text: 'Beben 4 ciervos en la charca y se unen 4 más. ¿Cuántos ciervos hay?', vis: '🦌🦌🦌🦌 ➕ 🦌🦌🦌🦌', cor: 8 },
-    { ic: '🐚', text: 'Recogemos 7 conchas en Mazagón y regalamos 3. ¿Cuántas nos quedan?', vis: '🐚🐚🐚🐚🐚🐚🐚 <span style="font-size:20px;color:#fb7185;">(regalamos 3)</span>', cor: 4 },
-    { ic: '🦅', text: 'En un pino hay 6 águilas y 1 emprende el vuelo. ¿Cuántas quedan en el pino?', vis: '🦅🦅🦅🦅🦅🦅 <span style="font-size:20px;color:#fb7185;">(vuela 1)</span>', cor: 5 },
-    { ic: '🐗', text: 'Un jabalí encuentra 5 bellotas y luego 4 más. ¿Cuántas bellotas tiene?', vis: '🌰🌰🌰🌰🌰 ➕ 🌰🌰🌰🌰', cor: 9 },
-    { ic: '🦀', text: 'Corren 8 cangrejos en Punta Umbría y 4 se meten en la arena. ¿Cuántos vemos?', vis: '🦀🦀🦀🦀🦀🦀🦀🦀 <span style="font-size:20px;color:#fb7185;">(se esconden 4)</span>', cor: 4 },
-    { ic: '🐢', text: 'Hay 3 tortugas en la laguna de El Portil y llegan 4 más. ¿Cuántas hay?', vis: '🐢🐢🐢 ➕ 🐢🐢🐢🐢', cor: 7 },
-    { ic: '🦊', text: 'Un zorro ve 2 conejos en el prado y 6 junto al pino. ¿Cuántos conejos son?', vis: '🐇🐇 ➕ 🐇🐇🐇🐇🐇🐇', cor: 8 },
-    { ic: '⛵', text: 'En el Muelle del Tinto hay 9 barcos y zarpan 4. ¿Cuántos barcos quedan?', vis: '⛵⛵⛵⛵⛵⛵⛵⛵⛵ <span style="font-size:20px;color:#fb7185;">(zarpan 4)</span>', cor: 5 },
-    { ic: '🫐', text: 'En un cuenco hay 4 arándanos de Moguer y echamos 6 más. ¿Cuántos hay?', vis: '🫐🫐🫐🫐 ➕ 🫐🫐🫐🫐🫐🫐', cor: 10 },
-    { ic: '🦉', text: 'En el bosque cantan 7 búhos y 2 se van a dormir. ¿Cuántos siguen cantando?', vis: '🦉🦉🦉🦉🦉🦉🦉 <span style="font-size:20px;color:#fb7185;">(se duermen 2)</span>', cor: 5 },
-    { ic: '🦐', text: 'Pescamos 5 gambas y luego 5 más. ¿Cuántas gambas tenemos en total?', vis: '🦐🦐🦐🦐🦐 ➕ 🦐🦐🦐🦐🦐', cor: 10 },
-    { ic: '🐝', text: 'En una flor hay 3 abejas y aterrizan 5 más. ¿Cuántas abejas hay ahora?', vis: '🐝🐝🐝 ➕ 🐝🐝🐝🐝🐝', cor: 8 },
-    { ic: '🦢', text: 'En el lago hay 6 cisnes y se marchan 5. ¿Cuántos cisnes quedan?', vis: '🦢🦢🦢🦢🦢🦢 <span style="font-size:20px;color:#fb7185;">(se van 5)</span>', cor: 1 }
+    { ic: '🍓', text: 'La agricultora de Palos recoge 3 fresas y luego 2 más. ¿Cuántas tiene?', vis: '🍓🍓🍓 ➕ 🍓🍓', cor: 5 },
+    { ic: '⚓', text: 'En el Puerto de Huelva hay 4 marineros y llegan 2 más. ¿Cuántos hay ahora?', vis: '⚓⚓⚓⚓ ➕ ⚓⚓', cor: 6 },
+    { ic: '🚒', text: 'En el parque de bomberos hay 3 camiones y llegan 3 más. ¿Cuántos camiones son?', vis: '🚒🚒🚒 ➕ 🚒🚒🚒', cor: 6 },
+    { ic: '🩺', text: 'La médica tiene 5 tiritas en su botiquín y usa 2. ¿Cuántas tiritas le quedan?', vis: '🩹🩹🩹🩹🩹 <span style="font-size:20px;color:#fb7185;">(usa 2)</span>', cor: 3 },
+    { ic: '🥖', text: 'El panadero hornea 6 barras de pan y vende 2. ¿Cuántas barras quedan?', vis: '🥖🥖🥖🥖🥖🥖 <span style="font-size:20px;color:#fb7185;">(vende 2)</span>', cor: 4 },
+    { ic: '⛵', text: 'En el muelle de Isla Cristina hay 5 barcos pesqueros y zarpan 3. ¿Cuántos quedan?', vis: '⛵⛵⛵⛵⛵ <span style="font-size:20px;color:#fb7185;">(zarpan 3)</span>', cor: 2 },
+    { ic: '🧑‍🏫', text: 'La maestra reparte 2 lápices y luego 5 más. ¿Cuántos lápices reparte?', vis: '✏️✏️ ➕ ✏️✏️✏️✏️✏️', cor: 7 },
+    { ic: '⛏️', text: 'En las Minas de Riotinto hay 4 cascos amarillos y traen 4 más. ¿Cuántos cascos hay?', vis: '⛑️⛑️⛑️⛑️ ➕ ⛑️⛑️⛑️⛑️', cor: 8 },
+    { ic: '🔧', text: 'La mecánica tiene 7 llaves en el taller y presta 3. ¿Cuántas le quedan?', vis: '🔧🔧🔧🔧🔧🔧🔧 <span style="font-size:20px;color:#fb7185;">(presta 3)</span>', cor: 4 },
+    { ic: '👮‍♀️', text: 'En la Plaza de las Monjas hay 6 policías locales y 1 sale a patrullar. ¿Cuántos quedan?', vis: '👮‍♀️👮‍♀️👮‍♀️👮‍♀️👮‍♀️👮‍♀️ <span style="font-size:20px;color:#fb7185;">(sale 1)</span>', cor: 5 },
+    { ic: '👨‍🍳', text: 'El cocinero prepara 5 platos de comida y luego 4 más. ¿Cuántos platos son?', vis: '🍽️🍽️🍽️🍽️🍽️ ➕ 🍽️🍽️🍽️🍽️', cor: 9 },
+    { ic: '🌻', text: 'La jardinera planta 8 flores en el parque y regala 4. ¿Cuántas flores quedan?', vis: '🌻🌻🌻🌻🌻🌻🌻🌻 <span style="font-size:20px;color:#fb7185;">(regala 4)</span>', cor: 4 },
+    { ic: '📚', text: 'La bibliotecaria coloca 3 libros en la balda y añade 4 más. ¿Cuántos libros hay?', vis: '📚📚📚 ➕ 📚📚📚📚', cor: 7 },
+    { ic: '🎨', text: 'La pintora tiene 2 pinceles grandes y 6 pequeños. ¿Cuántos pinceles tiene?', vis: '🖌️🖌️ ➕ 🖌️🖌️🖌️🖌️🖌️🖌️', cor: 8 },
+    { ic: '⛵', text: 'En el Muelle del Tinto hay 9 barcos y zarpan 4 a pescar. ¿Cuántos barcos quedan?', vis: '⛵⛵⛵⛵⛵⛵⛵⛵⛵ <span style="font-size:20px;color:#fb7185;">(zarpan 4)</span>', cor: 5 },
+    { ic: '🫐', text: 'En la cooperativa de Moguer hay 4 cajas de arándanos y traen 6 más. ¿Cuántas hay?', vis: '🫐🫐🫐🫐 ➕ 🫐🫐🫐🫐🫐🫐', cor: 10 },
+    { ic: '🎸', text: 'En la banda de música hay 7 guitarras y guardan 2 en su funda. ¿Cuántas quedan fuera?', vis: '🎸🎸🎸🎸🎸🎸🎸 <span style="font-size:20px;color:#fb7185;">(guardan 2)</span>', cor: 5 },
+    { ic: '🍊', text: 'La frutera del Mercado del Carmen pesa 5 naranjas y 5 más. ¿Cuántas naranjas son?', vis: '🍊🍊🍊🍊🍊 ➕ 🍊🍊🍊🍊🍊', cor: 10 },
+    { ic: '🍯', text: 'El apicultor de Aracena llena 3 tarros de miel y luego 5 más. ¿Cuántos tarros son?', vis: '🍯🍯🍯 ➕ 🍯🍯🍯🍯🍯', cor: 8 },
+    { ic: '🚑', text: 'En el hospital hay 6 ambulancias y salen 5 a ayudar. ¿Cuántas quedan en la puerta?', vis: '🚑🚑🚑🚑🚑🚑 <span style="font-size:20px;color:#fb7185;">(salen 5)</span>', cor: 1 }
   ];
 
   const PROBLEMS_12 = [
-    { vis: '🦩 Marismas del Odiel', text: 'En una marisma de Odiel hay 12 flamencos y llegan 6 volando. ¿Cuántos hay ahora?', cor: 18 },
-    { vis: '🐆 Parque de Doñana', text: 'Un lince de Doñana recorre 10 km por la mañana y 5 km por la tarde. ¿Total de km?', cor: 15 },
-    { vis: '🍓 Campos de Palos', text: 'En una cesta hay 14 fresas de Palos y nos comemos 4. ¿Cuántas fresas quedan?', cor: 10 },
-    { vis: '🌰 Sierra de Aracena', text: 'Recogieron 20 castañas en Aracena y regalaron 6 a unos amigos. ¿Cuántas quedan?', cor: 14 },
-    { vis: '⚓ Muelle del Tinto', text: 'En el Muelle del Tinto atracan 15 barquitos por la mañana y 12 por la tarde. ¿Total?', cor: 27 },
-    { vis: '🪺 Aves de Doñana', text: 'En un nido de Doñana hay 8 cigüeñas y en otro cercano hay 7. ¿Cuántas son en total?', cor: 15 },
-    { vis: '🦆 Lagunas de Doñana', text: 'En una charca cuentan 25 patitos y 10 salen a nadar al río. ¿Cuántos quedan?', cor: 15 },
-    { vis: '🍓 Huertas de Moguer', text: 'Un agricultor llena una caja con 20 fresones y añade 15 más. ¿Cuántos tiene?', cor: 35 },
-    { vis: '🐚 Playa de Mazagón', text: 'En Mazagón vemos 18 conchas marinas y la marea se lleva 5. ¿Cuántas quedan?', cor: 13 },
-    { vis: '🦎 Pinar de Doñana', text: 'Un camaleón come 6 mosquitos por la mañana y 12 por la tarde. ¿Cuántos comió?', cor: 18 },
-    { vis: '🦌 Coto de Doñana', text: 'Una manada tiene 16 ciervos y nacen 7 cervatillos en primavera. ¿Cuántos hay ahora?', cor: 23 },
-    { vis: '🐗 Dehesa de Jabugo', text: 'Un jabalí encuentra 30 bellotas y comparte 12 con sus crías. ¿Cuántas le quedan?', cor: 18 },
-    { vis: '🫐 Frutos Rojos', text: 'Ana coge 11 arándanos y Leo coge 13 arándanos. ¿Cuántos tienen entre los dos?', cor: 24 },
-    { vis: '🐟 Isla Cristina', text: 'En una red hay 28 boquerones y devuelven 8 pequeños al mar. ¿Cuántos quedan?', cor: 20 },
-    { vis: '⛵ Punta Umbría', text: 'En el puerto hay 19 barcas azules y 9 barcas blancas. ¿Cuántas barcas hay?', cor: 28 },
-    { vis: '🦅 Águila Imperial', text: 'Un águila vuela 14 km hasta el río y 14 km de vuelta al nido. ¿Cuántos km voló?', cor: 28 },
-    { vis: '🐢 Laguna El Portil', text: 'Hay 22 galápagos tomando el sol y 9 se lanzan al agua. ¿Cuántos siguen al sol?', cor: 13 },
-    { vis: '🌲 Pinares de Cartaya', text: 'Plantamos 17 pinos el lunes y 13 pinos el martes. ¿Cuántos pinos plantamos?', cor: 30 },
-    { vis: '🦀 Flecha del Rompido', text: 'En la orilla hay 24 cangrejos y se esconden 11. ¿Cuántos quedan a la vista?', cor: 13 },
-    { vis: '🏫 CEIP Muelle del Tinto', text: 'En clase hay 26 alumnos y hoy faltan 4 de excursión. ¿Cuántos hay en el aula?', cor: 22 },
-    { vis: '🦊 Zorro de Doñana', text: 'Un zorro da 15 saltos por la duna y luego 9 saltos más. ¿Cuántos saltos dio?', cor: 24 },
-    { vis: '🍊 Naranjos de Huelva', text: 'Un naranjo tiene 32 naranjas y cogemos 10 para hacer zumo. ¿Cuántas quedan?', cor: 22 },
-    { vis: '🦩 Colonia del Odiel', text: 'Vemos 21 flamencos adultos y 14 pollos de flamenco. ¿Cuántas aves contamos?', cor: 35 },
-    { vis: '📚 Biblioteca Escolar', text: 'Había 40 cuentos de animales y prestamos 15 esta semana. ¿Cuántos quedan?', cor: 25 }
+    { vis: '⚓ Puerto de Huelva', text: 'En el Puerto de Huelva trabajan 12 marineros por la mañana y llegan 6 más. ¿Cuántos hay ahora?', cor: 18 },
+    { vis: '🚒 Bomberos de Huelva', text: 'Un camión de bomberos recorre 10 km hasta la sierra y 5 km de vuelta. ¿Total de km?', cor: 15 },
+    { vis: '🍓 Campos de Palos', text: 'La agricultora recoge 14 cajas de fresas de Palos y vende 4 en el mercado. ¿Cuántas cajas quedan?', cor: 10 },
+    { vis: '🥖 Panadería de Huelva', text: 'El panadero hornea 20 bollos de pan y vende 6 a primera hora. ¿Cuántos bollos quedan?', cor: 14 },
+    { vis: '⛵ Muelle del Tinto', text: 'Los marineros amarran 15 barquitos por la mañana y 12 por la tarde. ¿Cuántos barquitos son?', cor: 27 },
+    { vis: '🩺 Hospital de Huelva', text: 'Una médica atiende a 8 niños por la mañana y a 7 por la tarde. ¿A cuántos atendió en total?', cor: 15 },
+    { vis: '📚 Biblioteca Escolar', text: 'La bibliotecaria ordena 25 cuentos de oficios y presta 10 a la clase. ¿Cuántos quedan?', cor: 15 },
+    { vis: '🍓 Huertas de Moguer', text: 'Un agricultor llena una caja con 20 fresones y añade 15 más. ¿Cuántos fresones tiene?', cor: 35 },
+    { vis: '🔧 Taller Mecánico', text: 'La mecánica tiene 18 tornillos en su mesa y utiliza 5 en una bici. ¿Cuántos le quedan?', cor: 13 },
+    { vis: '👨‍🍳 Cocina Onubense', text: 'La cocinera prepara 6 menús escolares y luego 12 más. ¿Cuántos menús preparó?', cor: 18 },
+    { vis: '🌻 Jardineros de Huelva', text: 'Los jardineros riegan 16 árboles en el Parque Moret y plantan 7 nuevos. ¿Cuántos árboles hay?', cor: 23 },
+    { vis: '🍯 Apicultor de Aracena', text: 'Un apicultor recoge 30 tarros de miel y vende 12 en la feria. ¿Cuántos tarros le quedan?', cor: 18 },
+    { vis: '🫐 Frutos Rojos', text: 'Dos agricultoras cogen 11 cajas de arándanos y 13 cajas más. ¿Cuántas cajas tienen entre las dos?', cor: 24 },
+    { vis: '⛵ Lonja Isla Cristina', text: 'Los pescadores subastan 28 cajas de pescado y ya han cargado 8 en la furgoneta. ¿Cuántas faltan?', cor: 20 },
+    { vis: '⚓ Punta Umbría', text: 'En el puerto pesquero hay 19 barcas azules y 9 barcas blancas. ¿Cuántas barcas hay?', cor: 28 },
+    { vis: '🚌 Conductor de Autobús', text: 'Un autobús escolar recorre 14 km de ida al colegio y 14 km de vuelta. ¿Cuántos km recorrió?', cor: 28 },
+    { vis: '👮‍♀️ Policía Local', text: 'En la oficina hay 22 chalecos reflectantes y 9 agentes salen a patrullar con ellos. ¿Cuántos quedan?', cor: 13 },
+    { vis: '🪚 Carpintero de Ribera', text: 'Un carpintero corta 17 tablones el lunes y 13 tablones el martes. ¿Cuántos tablones cortó?', cor: 30 },
+    { vis: '🎨 Artesana de Cerámica', text: 'Una artesana pinta 24 platos de cerámica y entrega 11 a una tienda. ¿Cuántos le quedan?', cor: 13 },
+    { vis: '🧑‍🏫 CEIP Muelle del Tinto', text: 'La maestra tiene 26 alumnos en clase y hoy 4 van al taller de música. ¿Cuántos quedan en el aula?', cor: 22 },
+    { vis: '⚡ Electricista Solar', text: 'Una electricista instala 15 placas solares en un edificio y 9 en otro. ¿Cuántas placas instaló?', cor: 24 },
+    { vis: '🍊 Mercado del Carmen', text: 'La frutera tiene 32 naranjas de Huelva y vende 10 para hacer zumo. ¿Cuántas naranjas quedan?', cor: 22 },
+    { vis: '⛏️ Minas de Riotinto', text: 'Los geólogos analizan 21 rocas minerales por la mañana y 14 por la tarde. ¿Cuántas rocas analizan?', cor: 35 },
+    { vis: '💊 Farmacia Local', text: 'En la farmacia había 40 botiquines escolares y entregaron 15 a los colegios. ¿Cuántos quedan?', cor: 25 }
   ];
 
   const PROBLEMS_34 = [
-    { vis: '🍓 Campos de Palos', text: 'Repartimos 24 fresas de Palos entre 4 amigos a partes iguales. ¿A cuántas tocan?', cor: 6 },
-    { vis: '🍓 Cultivos de Moguer', text: 'Un vivero planta 8 filas de fresones con 9 plantas en cada fila. ¿Cuántas plantas hay?', cor: 72 },
-    { vis: '🌳 Dehesas de Jabugo', text: 'En una dehesa hay 6 piaras con 8 cerditos ibéricos cada una. ¿Cuántos cerditos son?', cor: 48 },
-    { vis: '🏛️ Lugares Colombinos', text: '28 escolares visitan La Rábida y se dividen en 4 equipos iguales. ¿Cuántos por equipo?', cor: 7 },
-    { vis: '🏫 CEIP Muelle del Tinto', text: 'Compran 4 paquetes con 25 cartulinas cada uno para un mural. ¿Cuántas cartulinas hay?', cor: 100 },
-    { vis: '🐆 Censo de Linces', text: 'En Doñana hay 4 sectores protegidos con 15 linces en cada uno. ¿Cuántos linces suman?', cor: 60 },
-    { vis: '🐟 Isla Cristina', text: 'Un barco descarga 600 kg de sardinas en 6 cámaras iguales. ¿Cuántos kg por cámara?', cor: 100 },
-    { vis: '🦩 Observatorio Odiel', text: 'Cada día nos visitan 7 grupos de 9 alumnos para ver flamencos. ¿Cuántos alumnos al día?', cor: 63 },
-    { vis: '🌰 Fiesta de Aracena', text: 'Repartimos 56 castañas asadas en 7 cucuruchos iguales. ¿Cuántas castañas en cada uno?', cor: 8 },
-    { vis: '⛵ Ría de Huelva', text: 'Una barca cruza el río con 12 pasajeros en cada viaje. Si hace 5 viajes, ¿cuántos cruzan?', cor: 60 },
-    { vis: '🦎 Refugio del Camaleón', text: 'Hay 9 árboles en el pinar y en cada árbol viven 6 camaleones. ¿Cuántos camaleones hay?', cor: 54 },
+    { vis: '🍓 Agricultoras de Palos', text: 'Repartimos 24 cajas de fresas de Palos entre 4 furgonetas a partes iguales. ¿Cuántas en cada una?', cor: 6 },
+    { vis: '🍓 Cooperativa de Moguer', text: 'Un vivero planta 8 filas de fresones con 9 plantas en cada fila. ¿Cuántas plantas hay?', cor: 72 },
+    { vis: '🥖 Panadería Artesanal', text: 'Una panadera hornea 6 bandejas con 8 hogazas de pan cada una. ¿Cuántas hogazas hornea?', cor: 48 },
+    { vis: '🧑‍🏫 Excursión de Oficios', text: '28 escolares visitan el Puerto de Huelva en 4 equipos iguales. ¿Cuántos alumnos por equipo?', cor: 7 },
+    { vis: '🏫 CEIP Muelle del Tinto', text: 'Las maestras compran 4 paquetes con 25 cartulinas cada uno para un mural. ¿Cuántas cartulinas hay?', cor: 100 },
+    { vis: '🚒 Consorcio de Bomberos', text: 'En la provincia hay 4 parques de bomberos con 15 mangueras en cada uno. ¿Cuántas mangueras suman?', cor: 60 },
+    { vis: '⛵ Lonja de Isla Cristina', text: 'Un barco pesquero descarga 600 kg de sardinas en 6 cámaras iguales. ¿Cuántos kg por cámara?', cor: 100 },
+    { vis: '🩺 Centro de Salud', text: 'Cada día las médicas revisan a 7 grupos de 9 pacientes. ¿Cuántos pacientes atienden al día?', cor: 63 },
+    { vis: '👨‍🍳 Cocineros de Aracena', text: 'Repartimos 56 raciones en 7 mesas iguales del comedor escolar. ¿Cuántas raciones por mesa?', cor: 8 },
+    { vis: '⚓ Barquero de la Ría', text: 'Una barca cruza la ría con 12 pasajeros en cada viaje. Si hace 5 viajes, ¿cuántos cruzan?', cor: 60 },
+    { vis: '🌻 Jardineros Municipales', text: 'Los jardineros cuidan 9 parques de Huelva y plantan 6 árboles en cada uno. ¿Cuántos árboles plantan?', cor: 54 },
     { vis: '🫐 Cooperativa Moguer', text: 'Envasan 45 bandejas de arándanos en 5 cajas iguales. ¿Cuántas bandejas por caja?', cor: 9 },
-    { vis: '🦌 Guardas de Doñana', text: 'Un guarda recorre 18 km cada día durante 4 días. ¿Cuántos kilómetros recorre en total?', cor: 72 },
-    { vis: '🍊 Huerta de Gibraleón', text: 'Recogemos 320 naranjas por la mañana y 185 por la tarde. ¿Cuántas naranjas en total?', cor: 505 },
-    { vis: '🏛️ Minas de Riotinto', text: 'El tren minero tiene 6 vagones con 14 asientos cada uno. ¿Cuántas plazas tiene el tren?', cor: 84 },
-    { vis: '🐢 Centro de Recuperación', text: 'Cuidan 42 galápagos repartidos en 6 estanques iguales. ¿Cuántos galápagos por estanque?', cor: 7 },
-    { vis: '🌲 Reforestación Huelva', text: 'Queremos plantar 450 pinos y ya hemos plantado 175. ¿Cuántos pinos faltan por plantar?', cor: 275 },
-    { vis: '🐚 Museo Marino', text: 'Exponen 8 vitrinas con 11 especies de conchas en cada vitrina. ¿Cuántas especies muestran?', cor: 88 },
-    { vis: '🦅 Aves Rapaces', text: 'Un águila pescadora vuela a 40 km por hora durante 3 horas. ¿Cuántos km recorre?', cor: 120 },
-    { vis: '🏖️ Flecha del Rompido', text: 'En una limpieza de playa 9 equipos recogen 7 bolsas cada uno. ¿Cuántas bolsas recogen?', cor: 63 },
-    { vis: '🍯 Miel de la Sierra', text: 'Envasan 72 tarros de miel en cajas de 8 tarros. ¿Cuántas cajas completas llenan?', cor: 9 },
-    { vis: '🚲 Carril Bici Mazagón', text: 'Una ruta mide 36 km y hacemos la tercera parte antes de almorzar. ¿Cuántos km llevamos?', cor: 12 },
-    { vis: '🦩 Anillamiento', text: 'Anillan 350 flamencos en julio y 240 en agosto. ¿Cuántos flamencos anillaron en total?', cor: 590 },
-    { vis: '🫒 Aceite de Beas', text: 'Una garrafa tiene 5 litros de aceite. ¿Cuántos litros habrá en 16 garrafas?', cor: 80 }
+    { vis: '👮‍♀️ Patrulla Escolar', text: 'Un policía local recorre 18 km cada día durante 4 días vigilando los barrios. ¿Cuántos km recorre?', cor: 72 },
+    { vis: '🍊 Huerta de Gibraleón', text: 'Los agricultores recogen 320 naranjas por la mañana y 185 por la tarde. ¿Cuántas en total?', cor: 505 },
+    { vis: '⛏️ Tren Minero Riotinto', text: 'El maquinista conduce un tren minero de 6 vagones con 14 asientos cada uno. ¿Cuántas plazas tiene?', cor: 84 },
+    { vis: '🩺 Clínica Veterinaria', text: 'Las veterinarias revisan 42 mascotas repartidas en 6 días iguales. ¿Cuántas mascotas cada día?', cor: 7 },
+    { vis: '🌲 Guardas Forestales', text: 'Los guardas forestales quieren plantar 450 pinos y ya han plantado 175. ¿Cuántos faltan?', cor: 275 },
+    { vis: '🏺 Taller de Cerámica', text: 'Los artesanos exponen 8 vitrinas con 11 vasijas en cada vitrina. ¿Cuántas vasijas muestran?', cor: 88 },
+    { vis: '🚑 Ambulancia de Huelva', text: 'Una ambulancia circula a 40 km por hora durante 3 horas en un traslado. ¿Cuántos km recorre?', cor: 120 },
+    { vis: '⚓ Puerto de Huelva', text: '9 equipos de operarios portuarios revisan 7 contenedores cada uno. ¿Cuántos contenedores revisan?', cor: 63 },
+    { vis: '🍯 Apicultores Sierra', text: 'Los apicultores envasan 72 tarros de miel en cajas de 8 tarros. ¿Cuántas cajas completas llenan?', cor: 9 },
+    { vis: '🚴 Repartidor Ecológico', text: 'Una ruta de reparto mide 36 km y hacemos la tercera parte por la mañana. ¿Cuántos km llevamos?', cor: 12 },
+    { vis: '📚 Librería de Huelva', text: 'Una librera recibe 350 libros en julio y 240 en agosto. ¿Cuántos libros recibió en total?', cor: 590 },
+    { vis: '🫒 Almazara de Beas', text: 'En la almazara llenan garrafas de 5 litros de aceite. ¿Cuántos litros habrá en 16 garrafas?', cor: 80 }
   ];
 
   const PROBLEMS_56 = [
-    { vis: '🦆 Aves de Doñana', text: 'En una charca de Doñana hay 80 ánades. Si el 25% alza el vuelo, ¿cuántos patos volaron?', cor: 20 },
-    { vis: '📚 Biblioteca Escolar', text: 'En el colegio hay 120 libros de naturaleza. Si prestan el 50%, ¿cuántos quedan?', cor: 60 },
-    { vis: '🫐 Frutos Rojos', text: 'Recogen 150 kg de arándanos por la mañana y 120 kg por la tarde. ¿Total de kg?', cor: 270 },
-    { vis: '🍓 Transporte Agrícola', text: 'Un camión lleva 12 cajas de 25 kg de fresones y descarga 100 kg. ¿Cuántos kg quedan?', cor: 200 },
-    { vis: '🫒 Cooperativa Aceite', text: 'Envasan 1.500 litros de aceite en garrafas de 5 litros. ¿Cuántas garrafas llenan?', cor: 300 },
-    { vis: '🐆 Censo Doñana', text: 'En un sector había 200 conejos y la población creció un 10%. ¿Cuántos conejos hay ahora?', cor: 220 },
-    { vis: '🦩 Marismas del Odiel', text: 'De 400 flamencos observados, el 20% son jóvenes. ¿Cuántos flamencos jóvenes hay?', cor: 80 },
-    { vis: '🚂 Tren de Riotinto', text: 'Un billete cuesta 14 €. Si viajan 15 alumnos con un descuento total de 30 €, ¿cuánto pagan?', cor: 180 },
-    { vis: '🐟 Lonja Isla Cristina', text: 'Subastan 480 kg de pescado en cajas de 12 kg. ¿Cuántas cajas salen a subasta?', cor: 40 },
-    { vis: '🌲 Reforestación Sierra', text: 'Plantan 300 encinas. Si 3/4 partes están en la zona norte, ¿cuántas hay en el norte?', cor: 225 },
-    { vis: '⛵ Regata Ría del Tinto', text: 'Un velero navega a 18 km/h durante 4 horas y media (4,5 h). ¿Cuántos km recorre?', cor: 81 },
-    { vis: '🍓 Exportación Palos', text: 'Un palé tiene 24 cajas y cada caja pesa 5 kg. ¿Cuántos kilos pesan 3 palés?', cor: 360 },
-    { vis: '🦌 Senderismo Aracena', text: 'Una ruta de 24 km se hace en 3 etapas iguales. Si llevamos 2 etapas, ¿cuántos km llevamos?', cor: 16 },
-    { vis: '⚡ Placas Solares Huelva', text: 'El colegio genera 350 kWh al mes y ahorra el 20% extra en verano. ¿Cuántos kWh extra ahorra?', cor: 70 },
-    { vis: '🏖️ Dunas de Doñana', text: 'Un sendero rectangular mide 40 m de largo y 15 m de ancho. ¿Cuál es su perímetro en metros?', cor: 110 },
-    { vis: '🍯 Colmenas de Almonaster', text: 'Cada colmena produce 15 kg de miel. Con 14 colmenas, ¿cuántos kilos producen?', cor: 210 },
-    { vis: '🦅 Migración Estrecho', text: 'Una bandada de 600 cigüeñas se divide en 15 grupos iguales. ¿Cuántas aves por grupo?', cor: 40 },
-    { vis: '🏛️ Excursión Muelle', text: 'Alquilan 3 autobuses de 55 plazas. Si van 148 personas, ¿cuántos asientos quedan libres?', cor: 17 },
-    { vis: '🐚 Salinas del Odiel', text: 'Recogen 2.400 kg de sal marina y empaquetan en sacos de 20 kg. ¿Cuántos sacos obtienen?', cor: 120 },
-    { vis: '🦎 Reserva Natural', text: 'De 160 hectáreas del pinar, el 75% es zona protegida. ¿Cuántas hectáreas están protegidas?', cor: 120 },
-    { vis: '🍊 Zumo Escolar', text: 'Con 3 kilos de naranjas se obtiene 1 litro de zumo. ¿Cuántos kilos se necesitan para 45 litros?', cor: 135 },
-    { vis: '🐢 Voluntariado Playa', text: 'En 6 días de campaña recogen 45 kg de plásticos al día. ¿Cuántos kg retiran en total?', cor: 270 },
-    { vis: '🏫 Huerto Escolar', text: 'Nuestro huerto cuadrado tiene 9 metros de lado. ¿Cuál es su área en metros cuadrados?', cor: 81 },
-    { vis: '🦩 Prismáticos Aula', text: 'Un juego de prismáticos vale 40 € y tiene un 25% de descuento. ¿Cuánto cuesta finalmente?', cor: 30 }
+    { vis: '⚓ Puerto de Huelva', text: 'En el muelle hay 80 contenedores. Si la grúa carga el 25% en un barco, ¿cuántos contenedores cargó?', cor: 20 },
+    { vis: '📚 Biblioteca Escolar', text: 'La bibliotecaria cataloga 120 libros de profesiones. Si presta el 50%, ¿cuántos quedan?', cor: 60 },
+    { vis: '🫐 Cooperativa Agrícola', text: 'Los agricultores recogen 150 kg de arándanos por la mañana y 120 kg por la tarde. ¿Total de kg?', cor: 270 },
+    { vis: '🍓 Transporte Agrícola', text: 'Un camionero lleva 12 cajas de 25 kg de fresones y descarga 100 kg en la cooperativa. ¿Cuántos kg quedan?', cor: 200 },
+    { vis: '🫒 Almazara de Huelva', text: 'Envasan 1.500 litros de aceite en garrafas de 5 litros. ¿Cuántas garrafas llenan?', cor: 300 },
+    { vis: '🥖 Panadería Artesanal', text: 'Una panadería vendía 200 barras al día y sus ventas crecieron un 10%. ¿Cuántas barras vende ahora?', cor: 220 },
+    { vis: '🩺 Hospital de Huelva', text: 'De 400 vacunas preparadas por enfermería, el 20% son para Infantil. ¿Cuántas vacunas son?', cor: 80 },
+    { vis: '⛏️ Tren de Riotinto', text: 'Un billete cuesta 14 €. Si viajan 15 alumnos con un descuento total de 30 €, ¿cuánto pagan?', cor: 180 },
+    { vis: '⛵ Lonja Isla Cristina', text: 'Los pescadores subastan 480 kg de pescado en cajas de 12 kg. ¿Cuántas cajas salen a subasta?', cor: 40 },
+    { vis: '🌲 Guardas Forestales', text: 'Plantan 300 encinas. Si 3/4 partes están en la zona norte, ¿cuántas encinas hay en el norte?', cor: 225 },
+    { vis: '⚓ Capitana de Barco', text: 'Un barco navega a 18 km/h durante 4 horas y media (4,5 h). ¿Cuántos km recorre?', cor: 81 },
+    { vis: '🍓 Exportación Palos', text: 'Un palé tiene 24 cajas y cada caja pesa 5 kg. ¿Cuántos kilos pesan 3 palés de fresas?', cor: 360 },
+    { vis: '🚒 Bomberos Forestales', text: 'Una patrulla vigila una ruta de 24 km en 3 tramos iguales. Si lleva 2 tramos, ¿cuántos km lleva?', cor: 16 },
+    { vis: '⚡ Técnicos Solares', text: 'Las placas solares del cole generan 350 kWh al mes y ahorran un 20% extra en verano. ¿Cuántos kWh extra?', cor: 70 },
+    { vis: '🏗️ Arquitecta de Huelva', text: 'Una plaza rectangular mide 40 m de largo y 15 m de ancho. ¿Cuál es su perímetro en metros?', cor: 110 },
+    { vis: '🍯 Apicultores Almonaster', text: 'Cada colmena produce 15 kg de miel. Con 14 colmenas, ¿cuántos kilos producen los apicultores?', cor: 210 },
+    { vis: '🏥 Farmacia Hospitalaria', text: 'Reparten 600 cajas de material sanitario entre 15 centros de salud iguales. ¿Cuántas cajas por centro?', cor: 40 },
+    { vis: '🚌 Empresa de Autobuses', text: 'Los conductores llevan 3 autobuses de 55 plazas. Si viajan 148 personas, ¿cuántos asientos quedan libres?', cor: 17 },
+    { vis: '⚓ Salinas de Huelva', text: 'Los salineros recogen 2.400 kg de sal marina en sacos de 20 kg. ¿Cuántos sacos obtienen?', cor: 120 },
+    { vis: '🌻 Jardinería Urbana', text: 'De 160 árboles de un parque, los jardineros podan el 75%. ¿Cuántos árboles han podado?', cor: 120 },
+    { vis: '🍊 Zumo en Comedor', text: 'Las cocineras usan 3 kg de naranjas para 1 litro de zumo. ¿Cuántos kg necesitan para 45 litros?', cor: 135 },
+    { vis: '🧹 Limpieza de Playas', text: 'Los operarios retiran 45 kg de residuos al día durante 6 días. ¿Cuántos kg retiran en total?', cor: 270 },
+    { vis: '🌱 Huerto Escolar', text: 'Nuestro huerto cuadrado tiene 9 metros de lado. ¿Cuál es su área en metros cuadrados?', cor: 81 },
+    { vis: '🔧 Ferretería Local', text: 'Una caja de herramientas cuesta 40 € y tiene un 25% de descuento. ¿Cuánto cuesta finalmente?', cor: 30 }
   ];
 
   // ---- CURATED MEASURES, GEOMETRY, CLOCKS, EUROS & FRACTIONS BANKS ----
   const MED_NEAE = [
-    { visual: '🔺', text: '¿Cuántos lados tiene un triángulo?', correct: 3, opts: [3, 4, 2, 5] },
-    { visual: '🟦', text: '¿Cuántos lados iguales tiene un cuadrado?', correct: 4, opts: [4, 3, 5, 2] },
-    { visual: '🍓🍓🍓🍓  vs  🍓🍓', text: '¿Cuál es el número MÁS GRANDE entre 4 y 2?', correct: 4, opts: [4, 2, 1, 0] },
-    { visual: '🦩🦩  vs  🦩🦩🦩🦩🦩', text: '¿Cuál es el número MÁS PEQUEÑO entre 2 y 5?', correct: 2, opts: [2, 5, 6, 7] },
+    { visual: '🔺', text: '¿Cuántos lados tiene una señal triangular de tráfico?', correct: 3, opts: [3, 4, 2, 5] },
+    { visual: '🟦', text: '¿Cuántos lados iguales tiene un ladrillo cuadrado?', correct: 4, opts: [4, 3, 5, 2] },
+    { visual: '🍓🍓🍓🍓  vs  🍓🍓', text: 'La agricultora compara 4 y 2 fresas. ¿Cuál es el número MÁS GRANDE?', correct: 4, opts: [4, 2, 1, 0] },
+    { visual: '🚒🚒  vs  🚒🚒🚒🚒🚒', text: 'El bombero compara 2 y 5 camiones. ¿Cuál es el número MÁS PEQUEÑO?', correct: 2, opts: [2, 5, 6, 7] },
     { visual: '❓ ➔ 5', text: '¿Qué número va justo ANTES del 5?', correct: 4, opts: [4, 6, 3, 2] },
     { visual: '7 ➔ ❓', text: '¿Qué número va justo DESPUÉS del 7?', correct: 8, opts: [8, 6, 9, 5] },
     { visual: '❓ ➔ 9', text: '¿Qué número va justo ANTES del 9?', correct: 8, opts: [8, 10, 7, 6] },
     { visual: '3 ➔ ❓', text: '¿Qué número va justo DESPUÉS del 3?', correct: 4, opts: [4, 2, 5, 6] },
-    { visual: '🖐️ + 🖐️', text: '¿Cuántos dedos tienes en las dos manos juntas?', correct: 10, opts: [10, 8, 9, 12] },
-    { visual: '🐾🐾', text: '¿Cuántas patas tiene un lince ibérico?', correct: 4, opts: [4, 2, 6, 3] },
-    { visual: '🦩', text: '¿Cuántas patas tiene un flamenco rosa?', correct: 2, opts: [2, 4, 3, 1] },
-    { visual: '🐝', text: '¿Cuántas patas tiene una abeja?', correct: 6, opts: [6, 4, 8, 2] }
+    { visual: '🖐️ + 🖐️', text: '¿Cuántos dedos tienen los dos guantes de un bombero juntos?', correct: 10, opts: [10, 8, 9, 12] },
+    { visual: '🚑', text: '¿Cuántas ruedas tiene una ambulancia del hospital?', correct: 4, opts: [4, 2, 6, 3] },
+    { visual: '🚲', text: '¿Cuántas ruedas tiene la bici de una repartidora?', correct: 2, opts: [2, 4, 3, 1] },
+    { visual: '🎸', text: '¿Cuántas cuerdas tiene la guitarra de un músico andaluz?', correct: 6, opts: [6, 4, 8, 2] }
   ];
 
   const MED_12 = [
@@ -7441,21 +7457,23 @@ const HUELVA_FACTS = [
   function buildDynamicProblem(grade) {
     if (grade === 'neae' || grade === 'inf') {
       const items = [
-        { ic: '🍓', name: 'fresas', place: 'Palos' },
-        { ic: '🍊', name: 'naranjas', place: 'Huelva' },
-        { ic: '🌰', name: 'castañas', place: 'Aracena' },
-        { ic: '🐚', name: 'conchas', place: 'Mazagón' },
-        { ic: '🐟', name: 'peces', place: 'la ría' },
-        { ic: '🦩', name: 'flamencos', place: 'el Odiel' }
+        { ic: '⚓', name: 'anclas', place: 'el Puerto de Huelva' },
+        { ic: '🚒', name: 'camiones de bomberos', place: 'el parque de bomberos' },
+        { ic: '🩺', name: 'botiquines', place: 'el Hospital de Huelva' },
+        { ic: '🍓', name: 'cestas de fresas', place: 'los Campos de Palos' },
+        { ic: '🥖', name: 'barras de pan', place: 'la panadería de Huelva' },
+        { ic: '⛵', name: 'barcos pesqueros', place: 'la lonja de Isla Cristina' },
+        { ic: '⛏️', name: 'cascos mineros', place: 'las Minas de Riotinto' },
+        { ic: '📚', name: 'libros escolares', place: 'el CEIP Muelle del Tinto' }
       ];
       const it = pick(items);
       if (Math.random() < 0.55) {
         const a = randInt(2, 5), b = randInt(1, 5);
         return {
           key: `dprob-neae-add-${it.name}-${a}+${b}`,
-          cat: '🐾 Problema Visual',
+          cat: '🛠️ Problema de Oficios',
           visual: `<div class="abn-visual-container">${it.ic.repeat(a)} ➕ ${it.ic.repeat(b)}</div>`,
-          text: `En ${it.place} vemos ${a} ${it.name} y llegan ${b} más. ¿Cuántos hay en total?`,
+          text: `En ${it.place} hay ${a} ${it.name} y traen ${b} más. ¿Cuántos hay en total?`,
           sub: it.ic,
           correct: a + b,
           opts: makeNumOpts(a + b, [a + b + 1, a + b - 1, a + b + 2], 1)
@@ -7464,9 +7482,9 @@ const HUELVA_FACTS = [
       const tot = randInt(5, 9), rem = randInt(1, tot - 1);
       return {
         key: `dprob-neae-sub-${it.name}-${tot}-${rem}`,
-        cat: '🐾 Problema Visual',
+        cat: '🛠️ Problema de Oficios',
         visual: `<div class="abn-visual-container">${it.ic.repeat(tot)} <span style="font-size:20px;color:#fb7185;">(quitamos ${rem})</span></div>`,
-        text: `Teníamos ${tot} ${it.name} en ${it.place} y quitamos ${rem}. ¿Cuántos quedan?`,
+        text: `Teníamos ${tot} ${it.name} en ${it.place} y usamos ${rem}. ¿Cuántos quedan?`,
         sub: it.ic,
         correct: tot - rem,
         opts: makeNumOpts(tot - rem, [tot - rem + 1, tot - rem - 1, tot - rem + 2], 0)
@@ -7478,12 +7496,12 @@ const HUELVA_FACTS = [
       if (tpl === 1) {
         const a = grade === '1prim' ? randInt(4, 15) : randInt(14, 48);
         const b = grade === '1prim' ? randInt(3, 12) : randInt(11, 35);
-        const place = pick(['Doñana', 'el Muelle del Tinto', 'Punta Umbría', 'la Sierra de Aracena', 'el Parque Moret']);
-        const thing = pick(['pájaros', 'pinos', 'flores', 'bicicletas', 'niños de excursión']);
+        const place = pick(['el Puerto de Huelva', 'el Muelle del Tinto', 'la lonja de Punta Umbría', 'el Mercado del Carmen', 'la Plaza de las Monjas']);
+        const thing = pick(['barcos pesqueros', 'cajas de fresas', 'barras de pan', 'clientes', 'trabajadores']);
         return {
           key: `dp12-sum-${a}+${b}-${thing}`,
-          cat: '🐾 Problema de Suma',
-          visual: `🌿 ${place}`,
+          cat: '🛠️ Problema de Suma',
+          visual: `⚓ ${place}`,
           text: `En ${place} contamos ${a} ${thing} por la mañana y ${b} por la tarde. ¿Cuántos contamos en total?`,
           correct: a + b,
           opts: makeNumOpts(a + b, [a + b + 1, a + b - 1, a + b + 2, a + b + 10], 1)
@@ -7492,12 +7510,12 @@ const HUELVA_FACTS = [
       if (tpl === 2) {
         const tot = grade === '1prim' ? randInt(12, 26) : randInt(28, 75);
         const rem = grade === '1prim' ? randInt(3, tot - 3) : randInt(8, tot - 8);
-        const item = pick(['cromos de animales', 'fresas frescas', 'lápices de colores', 'castañas asadas', 'canicas']);
+        const item = pick(['barras de pan', 'cajas de fresas de Palos', 'herramientas del taller', 'libros de la biblioteca', 'tarros de miel']);
         return {
           key: `dp12-sub-${tot}-${rem}-${item}`,
-          cat: '🐾 Problema de Resta',
-          visual: `🎒 Mochila Escolar`,
-          text: `Lucía tenía ${tot} ${item} y compartió ${rem} con su clase. ¿Cuántos le quedan ahora?`,
+          cat: '🛠️ Problema de Resta',
+          visual: `🏪 Comercio de Huelva`,
+          text: `En el comercio local había ${tot} ${item} y vendieron ${rem} por la mañana. ¿Cuántos quedan ahora?`,
           correct: tot - rem,
           opts: makeNumOpts(tot - rem, [tot - rem + 1, tot - rem - 1, tot - rem + 2, tot - rem + 10], 0)
         };
@@ -7887,7 +7905,7 @@ const HUELVA_FACTS = [
       const { it, idx } = drawFromDeck('prob-neae', PROBLEMS_NEAE);
       return {
         key: `prob-neae-${idx}`,
-        cat: '🐾 Problema Visual',
+        cat: '🛠️ Problema de Oficios',
         visual: `<div class="abn-visual-container">${it.vis}</div>`,
         text: it.text,
         sub: it.ic,
@@ -7899,7 +7917,7 @@ const HUELVA_FACTS = [
       const { it, idx } = drawFromDeck('prob-12', PROBLEMS_12);
       return {
         key: `prob-12-${idx}`,
-        cat: '🐾 Problema Huelva',
+        cat: '⚓ Problema de Oficios',
         visual: it.vis,
         text: it.text,
         correct: it.cor,
@@ -7911,7 +7929,7 @@ const HUELVA_FACTS = [
       const step = it.cor >= 50 ? 10 : 2;
       return {
         key: `prob-34-${idx}`,
-        cat: '🐾 Problema Huelva',
+        cat: '⚓ Problema de Oficios',
         visual: it.vis,
         text: it.text,
         correct: it.cor,
@@ -7922,7 +7940,7 @@ const HUELVA_FACTS = [
     const step = it.cor >= 100 ? 20 : 5;
     return {
       key: `prob-56-${idx}`,
-      cat: '🐾 Problema Doñana',
+      cat: '⚓ Problema de Oficios',
       visual: it.vis,
       text: it.text,
       correct: it.cor,
@@ -8089,12 +8107,12 @@ const HUELVA_FACTS = [
 
   // ---- SPECIALIZED NEAE DUA VISUAL GENERATORS (TEA, DISCAPACIDAD, AUDITIVA) ----
   const REAL_ITEMS = [
-    { id: 'fresa', singular: 'fresa', plural: 'fresas' },
-    { id: 'naranja', singular: 'naranja', plural: 'naranjas' },
-    { id: 'manzana', singular: 'manzana', plural: 'manzanas' },
-    { id: 'castana', singular: 'castaña', plural: 'castañas' },
-    { id: 'concha', singular: 'concha', plural: 'conchas' },
-    { id: 'pez', singular: 'pez', plural: 'peces' }
+    { id: 'ancla', singular: 'ancla', plural: 'anclas' },
+    { id: 'casco', singular: 'casco', plural: 'cascos' },
+    { id: 'botiquin', singular: 'botiquín', plural: 'botiquines' },
+    { id: 'pan', singular: 'barra de pan', plural: 'barras de pan' },
+    { id: 'fresa', singular: 'fresa de Palos', plural: 'fresas de Palos' },
+    { id: 'naranja', singular: 'naranja de Huelva', plural: 'naranjas de Huelva' }
   ];
 
   function buildNEAESpecialized(neaeProfile, diff, opFilter) {
@@ -8383,7 +8401,7 @@ const HUELVA_FACTS = [
       if (r < 0.54) return buildMeasure(grade);
     }
 
-    const icons = ['🍓', '🦩', '🐆', '🦎', '🌰', '🐟', '🦐', '🦌', '🦆', '🐢', '🦀', '🐚'];
+    const icons = ['⚓', '🚒', '🩺', '👩‍🌾', '🍓', '⛵', '🥖', '🧑‍🏫', '⛏️', '🔧', '🎨', '👮‍♀️'];
 
     // --- NEAE & INFANTIL (5 AÑOS) ---
     if (grade === 'neae' || grade === 'inf') {
@@ -10899,6 +10917,8 @@ const ProfeNarrator = (() => {
   let preferredVoiceName = '';
   let lastSpokenText = '';
   let speechPulseTimer = null;
+  let activeUtterance = null;
+  let pendingSpeakTimer = null;
 
   const MALE_TOKENS = [
     'jorge', 'diego', 'alvaro', 'álvaro', 'pablo', 'carlos', 'juan', 'enrique',
@@ -11090,6 +11110,11 @@ const ProfeNarrator = (() => {
 
   function stop() {
     speaking = false;
+    activeUtterance = null;
+    if (pendingSpeakTimer) {
+      clearTimeout(pendingSpeakTimer);
+      pendingSpeakTimer = null;
+    }
     if (speechPulseTimer) {
       clearTimeout(speechPulseTimer);
       speechPulseTimer = null;
@@ -11107,49 +11132,78 @@ const ProfeNarrator = (() => {
     if (!force && !enabled) return;
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
 
-    stop();
+    const synth = window.speechSynthesis;
+    const wasBusy = !!(synth.speaking || synth.pending);
 
-    const utt = new SpeechSynthesisUtterance(clean);
-    const v = pickBestVoice();
-    if (v) {
-      utt.voice = v;
-      utt.lang = v.lang || 'es-ES';
-    } else {
-      utt.lang = 'es-ES';
+    if (pendingSpeakTimer) {
+      clearTimeout(pendingSpeakTimer);
+      pendingSpeakTimer = null;
     }
-    // Warm, natural human woman cadence (not robotic!)
-    utt.rate = 0.96;
-    utt.pitch = 1.05;
-    utt.volume = 1.0;
+    if (speechPulseTimer) {
+      clearTimeout(speechPulseTimer);
+      speechPulseTimer = null;
+    }
+    if (wasBusy) {
+      try { synth.cancel(); } catch (e) {}
+    }
 
-    utt.onstart = () => {
-      speaking = true;
-      updateSpeakingUI();
-    };
-    utt.onend = () => {
-      speaking = false;
-      updateSpeakingUI();
-    };
-    utt.onerror = () => {
-      speaking = false;
-      updateSpeakingUI();
+    const doSpeak = () => {
+      const utt = new SpeechSynthesisUtterance(clean);
+      activeUtterance = utt; // Prevent Chrome/Safari GC from cutting speech short
+      const v = pickBestVoice();
+      if (v) {
+        utt.voice = v;
+        utt.lang = v.lang || 'es-ES';
+      } else {
+        utt.lang = 'es-ES';
+      }
+      // Warm, natural human woman cadence (not robotic!)
+      utt.rate = 0.96;
+      utt.pitch = 1.05;
+      utt.volume = 1.0;
+
+      utt.onstart = () => {
+        speaking = true;
+        updateSpeakingUI();
+      };
+      utt.onend = () => {
+        speaking = false;
+        activeUtterance = null;
+        updateSpeakingUI();
+      };
+      utt.onerror = () => {
+        speaking = false;
+        activeUtterance = null;
+        updateSpeakingUI();
+      };
+
+      try {
+        if (synth.paused) synth.resume();
+        synth.speak(utt);
+        speaking = true;
+        updateSpeakingUI();
+        // Safety fallback in case a browser misses onend
+        const estMs = Math.max(2500, Math.min(24000, clean.length * 95 + 1500));
+        speechPulseTimer = setTimeout(() => {
+          if (speaking && !synth.speaking) {
+            speaking = false;
+            activeUtterance = null;
+            updateSpeakingUI();
+          }
+        }, estMs);
+      } catch (e) {
+        speaking = false;
+        activeUtterance = null;
+        updateSpeakingUI();
+      }
     };
 
-    try {
-      window.speechSynthesis.speak(utt);
-      speaking = true;
-      updateSpeakingUI();
-      // Safety fallback in case a browser misses onend
-      const estMs = Math.max(2500, Math.min(22000, clean.length * 95 + 1500));
-      speechPulseTimer = setTimeout(() => {
-        if (speaking && !window.speechSynthesis.speaking) {
-          speaking = false;
-          updateSpeakingUI();
-        }
-      }, estMs);
-    } catch (e) {
-      speaking = false;
-      updateSpeakingUI();
+    // Keep synchronous inside user click when idle (Safari/macOS/iOS requirement);
+    // add tiny gap only if cancelling an active utterance (Chrome desktop cancel-race fix)
+    if (wasBusy) {
+      pendingSpeakTimer = setTimeout(doSpeak, 45);
+    } else {
+      doSpeak();
     }
   }
 
@@ -11635,7 +11689,7 @@ const ProfeCuriosityHub = (() => {
       const hintTxt = document.getElementById('profe-live-hint-text');
       if (hintTxt) hintTxt.textContent = 'Pulsa el botón para recibir una pista matemática sin desvelar la respuesta.';
     }
-    next(false);
+    next(false, true);
   }
 
   function close() {
@@ -11648,15 +11702,16 @@ const ProfeCuriosityHub = (() => {
     if (!SCOPE_META[scope]) return;
     activeScope = scope;
     if (typeof AdventureAudio !== 'undefined') AdventureAudio.playTone(540, 0.06, 'triangle');
-    next(false);
+    next(false, true);
   }
 
-  function next(playTone = true) {
+  function next(playTone = true, autoSpeak = true) {
     if (playTone && typeof AdventureAudio !== 'undefined') AdventureAudio.playTone(620, 0.07, 'triangle');
     if (typeof QuestionBank !== 'undefined' && QuestionBank.getNextCuriosity) {
       currentItem = QuestionBank.getNextCuriosity(activeScope);
     }
     render();
+    if (autoSpeak) speakCurrent();
   }
 
   function render() {
